@@ -110,32 +110,52 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
           </div>
         )
 
-        const label = (
+        const href = moreWorkHref(project)
+        const pageHref = project.href.startsWith('/') ? project.href : null
+
+        const meta = (
           <div className="mt-3 px-0.5">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="font-display text-lg font-bold text-ink">{project.title}</span>
+              {hasDemos && pageHref ? (
+                <a
+                  href={pageHref}
+                  className="font-display text-lg font-bold text-ink decoration-cyan-strong/60 underline-offset-4 hover:underline"
+                >
+                  {project.title}
+                </a>
+              ) : (
+                <span className="font-display text-lg font-bold text-ink">{project.title}</span>
+              )}
               <span className="text-xs text-muted">{project.year}</span>
             </div>
+            {pageHref ? (
+              <a
+                href={pageHref}
+                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-cyan-strong hover:underline"
+                aria-label={`${project.title}, read the product page`}
+              >
+                Product page <span aria-hidden>→</span>
+              </a>
+            ) : null}
           </div>
         )
 
         if (hasDemos) {
           return (
-            <button
-              key={project.id}
-              type="button"
-              data-more-work-card
-              onClick={openDemo}
-              className={cardClass}
-              aria-label={`${project.title}, watch demo`}
-            >
-              {media}
-              {label}
-            </button>
+            <div key={project.id} data-more-work-card className="group w-[min(72vw,16.5rem)] shrink-0 snap-start">
+              <button
+                type="button"
+                onClick={openDemo}
+                className="block w-full rounded-xl text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-strong/50 focus-visible:ring-offset-2 focus-visible:ring-offset-foam"
+                aria-label={`${project.title}, watch demo`}
+              >
+                {media}
+              </button>
+              {meta}
+            </div>
           )
         }
 
-        const href = moreWorkHref(project)
         const isExternal = href.startsWith('http')
 
         return (
@@ -149,7 +169,7 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
             aria-label={`${project.title}, ${isExternal ? 'open live site' : 'view project'}`}
           >
             {media}
-            {label}
+            {meta}
           </a>
         )
       })}
