@@ -51,6 +51,30 @@
 }
 
 @layer utilities {
+  /* Static fallback for crawlers without JavaScript; hidden as soon as JS runs. */
+  .prerender {
+    font-family: 'Figtree', system-ui, sans-serif;
+    color: #0b1c24;
+    background: #f5fafb;
+    padding: 32px 20px;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .prerender h1 {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .prerender a {
+    color: #0a7082;
+  }
+
+  html.js .prerender {
+    display: none;
+  }
+
   /* Clip Loom iframe subpixel seams (common in Electron/WebKit embeds). */
   .loom-embed-shell {
     isolation: isolate;

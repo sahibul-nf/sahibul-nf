@@ -59,12 +59,12 @@ colors:
   dark-accent: "#46D3E3"
   dark-highlight: "#F0B563"
 
-  nourdaily-accent: "#E8A54B"
-  nourdaily-surface: "#FDF4E6"
+  nourdaily-accent: "#1FA85C"
+  nourdaily-surface: "#EAF7EF"
   hiquran-accent: "#1F8A6B"
   hiquran-surface: "#EEF7F2"
-  pukatflow-accent: "#2EC4D6"
-  pukatflow-surface: "#EDF9FB"
+  pukatflow-accent: "#F05B53"
+  pukatflow-surface: "#FFF0EE"
   bonkbytes-accent: "#4A6FA5"
   bonkbytes-surface: "#EEF2F9"
 
@@ -248,7 +248,7 @@ The portfolio at `sahibul.dev` is the origin. It pairs a cool, airy canvas (`foa
 **Key characteristics:**
 - Cool light canvas with deep ink text; warmth (sand, amber) used sparingly as a highlight, never as a background flood.
 - Two typefaces with strict jobs: Syne for display and section headings only, Figtree for every other word.
-- One accent per screen. Cyan for the portfolio, amber for Nourdaily, emerald for hiQuran, steel blue for BonkBytes.
+- One accent per screen. Cyan for the portfolio, green for Nourdaily, coral for PukatFlow, emerald for hiQuran, steel blue for BonkBytes.
 - Real product imagery and live Apps first; decoration second.
 - Generous whitespace, quiet borders (`border`), soft shadows used only to lift interactive surfaces.
 - Written-first voice: plain sentences, concrete numbers (10K+ downloads, App Store and Play Store), no hype words.
@@ -279,9 +279,9 @@ Defined now in `tokens.json` (`semantic.dark`) and generated for both web and Fl
 
 Each product overrides only its accent, accent-strong and tinted surface. Type, spacing, radii, motion and neutrals stay shared.
 
-- **Nourdaily (`{colors.nourdaily-accent}`)**: warm honey amber on `{colors.nourdaily-surface}`. Feels gentle and daily, never clinical.
+- **Nourdaily (`{colors.nourdaily-accent}`)**: calm green on `{colors.nourdaily-surface}`, with a dark reading UI. Feels gentle and daily, never clinical.
 - **hiQuran (`{colors.hiquran-accent}`)**: quiet emerald on `{colors.hiquran-surface}`. Reverent, low stimulation, no bright accent on reading surfaces.
-- **PukatFlow (`{colors.pukatflow-accent}`)**: operational cyan on `{colors.pukatflow-surface}`. Data-dense dashboards can carry more accent (charts, active states) but still one family.
+- **PukatFlow (`{colors.pukatflow-accent}`)**: coral on `{colors.pukatflow-surface}` with a dark charcoal hero, taken from PukatFlow's own `DESIGN.md`. It has the strongest personality of the family, which suits a field tool.
 - **BonkBytes (`{colors.bonkbytes-accent}`)**: steel blue on `{colors.bonkbytes-surface}`. Tooling and precision.
 
 ### Third-party marks

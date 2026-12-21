@@ -8,6 +8,9 @@ Sahibul ships Flutter mobile apps to the App Store and Play Store, with Flutter 
 
 - [Home](https://sahibul.dev/): Hero, selected work, experience, about, contact, and resume modal.
 - [Selected work](https://sahibul.dev/#work): Featured projects with stack tags and links.
+- [Nourdaily](https://sahibul.dev/nourdaily/): Product page — Flutter content platform for Muslim readers (curated articles, video, audio, discussions). Live at nourdaily.com.
+- [PukatFlow](https://sahibul.dev/pukatflow/): Product page — Android pilot ledger for Toke Boat operators (trip tracking, cash book, AI-assisted entries, profit sharing for WhatsApp). Live at pukatflow.netlify.app.
+- [hiQuran](https://sahibul.dev/hiquran/): Product page — Flutter Quran app with prayer times and tafsir, open source on GitHub with 65+ stars.
 - [Case studies](https://sahibul.dev/#cases): Flagship write-ups — BonkBytes canvas, Musopen Practice, and Cardx.
 - [Experience](https://sahibul.dev/#experience): Work history from BonkBytes, Musopen, S2bc Studios, DrugLift, and earlier roles.
 - [About & skills](https://sahibul.dev/#about): Core stack, skills groups, and background.

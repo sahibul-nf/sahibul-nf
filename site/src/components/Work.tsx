@@ -43,6 +43,7 @@ function liveLinkLabel(url: string) {
 }
 
 function moreWorkHref(project: (typeof projects)[number]) {
+  if (project.href.startsWith('/')) return project.href
   return project.live ?? project.href
 }
 
@@ -165,8 +166,9 @@ function ProjectLinks({
 }) {
   const hasDemos = project.demos.length > 0
   const caseHref = project.caseStudyId ? `#case-${project.caseStudyId}` : null
-  const externalHref =
-    project.href.startsWith('http') && project.href !== project.live ? project.href : null
+  const href: string = project.href
+  const live: string | null = project.live
+  const externalHref = href.startsWith('http') && href !== live ? href : null
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold">
