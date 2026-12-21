@@ -1,13 +1,13 @@
 export const profile = {
   name: 'Sahibul Nuzul Firdaus',
   brand: 'Sahibul NF',
-  role: 'Full-Stack Flutter Engineer',
+  role: 'Mobile App Developer · Flutter · iOS & Android',
   location: 'Aceh, Indonesia',
   email: 'sahibulnuzulfirdaus13@gmail.com',
   headline:
-    'Production Flutter apps and Golang backends — owned from architecture through release.',
+    'Flutter mobile apps for iOS and Android — built new, finished when stalled, and shipped to the App Store and Play Store.',
   summary:
-    'For product teams and Upwork clients who need a Flutter owner, not a ticket-taker: iOS, Android, and Web clients, APIs, and realtime features. I ship faster with Cursor, Claude, and Codex — and lock quality with automated tests.',
+    'I work written-first and async, no calls needed: clear updates in writing so you can review on your own time. Recently shipped Musopen Practice (10K+ downloads, App Store & Play Store), Cardx (Go API, Firebase to Supabase migration for 200 existing users), BonkBytes, and the GGG Delivery app for GoGetGig. Supabase, Firebase, and Go when the app needs a backend.',
   availability: 'Available for new freelance & remote work',
   responseTime: 'Usually reply within 24 hours',
   links: {
@@ -74,6 +74,22 @@ const musopenDemos = [
 
 export const projects = [
   {
+    id: 'musopen',
+    title: 'Musopen Practice',
+    year: '2024–25 · Client · Musopen',
+    blurb:
+      'Practice companion for classical musicians — session timers, streaks, and home-screen progress. Built iOS WidgetKit, Android Glance, Dynamic Island Live Activities, and the practice engine; 10K+ downloads on the Play Store and App Store.',
+    tags: ['Flutter', 'WidgetKit', 'Glance', 'Live Activities'],
+    image: '/images/musopen/play-store-screens.png',
+    href: '#case-musopen',
+    live: 'https://play.google.com/store/apps/details?id=com.musopen.practice',
+    demos: musopenDemos,
+    featured: true,
+    caseStudyId: 'musopen',
+    walkthroughOnRequest: false,
+    stars: null,
+  },
+  {
     id: 'canvas',
     title: 'Node-based Workflow Canvas',
     year: '2024–26 · Client · BonkBytes',
@@ -89,22 +105,6 @@ export const projects = [
     ],
     featured: true,
     caseStudyId: 'bonkbytes-canvas',
-    walkthroughOnRequest: false,
-    stars: null,
-  },
-  {
-    id: 'musopen',
-    title: 'Musopen Practice',
-    year: '2024–25 · Client · Musopen',
-    blurb:
-      'Practice companion for classical musicians — session timers, streaks, and home-screen progress. Built iOS WidgetKit, Android Glance, Dynamic Island Live Activities, and the practice engine; live on Play Store and the App Store.',
-    tags: ['Flutter', 'WidgetKit', 'Glance', 'Live Activities'],
-    image: '/images/musopen/play-store-screens.png',
-    href: '#case-musopen',
-    live: 'https://play.google.com/store/apps/details?id=com.musopen.practice',
-    demos: musopenDemos,
-    featured: true,
-    caseStudyId: 'musopen',
     walkthroughOnRequest: false,
     stars: null,
   },
@@ -235,12 +235,12 @@ export const experience = [
     ],
   },
   {
-    company: 'DrugLift',
+    company: 'GoGetGig (DrugLift)',
     role: 'Flutter Developer',
     period: 'Jun 2023 — Jun 2024',
     points: [
-      'Redesigned the DrugLift Flutter driver app for last-mile pharmacy deliveries: 4-tab shell, design system, shimmer loaders, Flutter 3.10.6, and more reliable QR scanning.',
-      'Built a Hive offline sync queue so signatures, photos, and failed-delivery reports persist and retry on reconnect; shipped GetX English/Indonesian localization (260+ strings).',
+      'Redesigned the existing Flutter delivery-driver MVP (now GGG Delivery by GoGetGig on the Play Store and US App Store): 4-tab shell, design system, shimmer loaders, and more reliable QR scanning.',
+      'Added features and tuned performance; built a Hive offline sync queue so signatures, photos, and failed-delivery reports persist and retry on reconnect, plus English/Indonesian localization (260+ strings).',
     ],
   },
   {

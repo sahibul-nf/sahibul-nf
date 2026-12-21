@@ -2,19 +2,19 @@
 
 <!-- # Sahibul Nuzul Firdaus --> 
 
-**Full-Stack Flutter Engineer** · Supabase · Firebase · Golang · Aceh, Indonesia · [Open to work](mailto:sahibulnuzulfirdaus13@gmail.com)
+**Mobile App Developer | Flutter Developer (iOS & Android)** · Supabase · Firebase · Go · Aceh, Indonesia · [Open to work](mailto:sahibulnuzulfirdaus13@gmail.com)
 
-Production Flutter apps and Golang backends — owned from architecture through release. I ship faster with Cursor, Claude, and Codex, with tests to keep quality high.
+Flutter mobile apps for iOS and Android — built new, finished when stalled, and shipped to the App Store and Play Store. Written-first and async, no calls needed. Live work: Musopen Practice (10K+ downloads), GGG Delivery by GoGetGig, Cardx, and BonkBytes.
 
 ### Links
 
 * 🖥️ **Portfolio** — [sahibul.dev](https://sahibul.dev)
 * 📄 **Resume / CV** — [View & Download](https://sahibul.dev/#resume)
 * 💼 **LinkedIn** — [linkedin.com/in/sahibul-nf](https://www.linkedin.com/in/sahibul-nf)
-* 🛠️ **Upwork** — [hire me](https://www.upwork.com/freelancers/~01a4cbdaeeaac4a0f3)
+* 🛠️ **Upwork** — [hire me](https://www.upwork.com/freelancers/sahibuln)
 * ✨ **Contra** — [hire me](https://contra.com/sahibulnf)
 * ✉️ **Email** — [sahibulnuzulfirdaus13@gmail.com](mailto:sahibulnuzulfirdaus13@gmail.com)
-* 🔭 **Focus** — Flutter · Golang · Supabase · Realtime · AWS
+* 🔭 **Focus** — Flutter · Dart · iOS & Android · Supabase · Firebase · Go
 
 <a href="https://www.twitter.com/sahibul_nf" target="_blank" rel="noreferrer"><img src="https://img.shields.io/twitter/follow/sahibul_nf?logo=twitter&style=for-the-badge&color=0891b2&labelColor=1c1917" alt="Twitter follow" /></a>
 <a href="https://www.github.com/sahibul-nf" target="_blank" rel="noreferrer"><img src="https://img.shields.io/github/followers/sahibul-nf?logo=github&style=for-the-badge&color=0891b2&labelColor=1c1917" alt="GitHub followers" /></a>
@@ -25,8 +25,9 @@ Production Flutter apps and Golang backends — owned from architecture through 
 
 | Project | Stack | Links |
 | --- | --- | --- |
+| **Musopen Practice App** *(client · Musopen)* | Flutter practice companion · WidgetKit / Glance / Live Activities · 10K+ downloads | [Play Store](https://play.google.com/store/apps/details?id=com.musopen.practice) · [App Store](https://apps.apple.com/app/id1447342480) · [silent demos](https://sahibul.dev/#demo-musopen) |
+| **GGG Delivery** *(client · GoGetGig)* | Flutter delivery-driver app · MVP redesign · offline sync | [Play Store](https://play.google.com/store/apps/details?id=com.ggg.offer) · [gogetgig.com](https://gogetgig.com) · App Store (US) |
 | **Node-based Workflow Canvas** *(client · BonkBytes)* | Flutter Web visual DAG studio · Deno sandbox · YAML blueprints | Silent feature demos on [sahibul.dev](https://sahibul.dev/#demo-canvas) — no production URL |
-| **Musopen Practice App** *(client · Musopen)* | Flutter practice companion · WidgetKit / Glance / Live Activities | [Play Store](https://play.google.com/store/apps/details?id=com.musopen.practice) · [silent demos](https://sahibul.dev/#demo-musopen) |
 | **[Nourdaily](https://nourdaily.com)** | Flutter · Muslim community · content platform | [Live](https://nourdaily.com) · [demo](https://sahibul.dev/#demo-nourdaily) |
 | **[PukatFlow](https://pukatflow.netlify.app)** | Android pilot · trip ledger · AI entries · bagi hasil | Personal — [landing](https://pukatflow.netlify.app) |
 | **[hiQuran](https://github.com/sahibul-nf/hiQuran)** ★65 | Flutter · GetX · Supabase · Firebase | [Amazon](https://s.id/hiQuran-Amazon) · [silent demo](https://sahibul.dev/#demo-hiquran) |

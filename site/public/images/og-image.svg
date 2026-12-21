@@ -33,9 +33,9 @@
   <text x="948" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1496a8" letter-spacing="1.8">SAHIBUL NF</text>
 
   <text x="340" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="800" fill="#0b1c24" letter-spacing="-2">Sahibul Nuzul Firdaus</text>
-  <text x="340" y="318" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="600" fill="#1496a8">Full-Stack Flutter Engineer</text>
-  <text x="340" y="382" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="500" fill="#1a3340">Flutter products, Golang backends, Supabase, AWS</text>
-  <text x="340" y="440" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#5a6f78">Aceh, Indonesia. Open for freelance and remote roles.</text>
+  <text x="340" y="318" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="600" fill="#1496a8">Mobile App Developer · Flutter Developer</text>
+  <text x="340" y="382" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="500" fill="#1a3340">Flutter for iOS &amp; Android · Supabase · Firebase · Go</text>
+  <text x="340" y="440" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#5a6f78">10K+ downloads on the App Store &amp; Play Store · Written-first, async.</text>
 
   <rect x="340" y="490" width="320" height="52" rx="26" fill="url(#accent)"/>
   <text x="500" y="524" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f5fafb">sahibul.dev</text>

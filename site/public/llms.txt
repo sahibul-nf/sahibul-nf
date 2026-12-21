@@ -1,8 +1,8 @@
 # Sahibul NF
 
-> Portfolio of Sahibul Nuzul Firdaus — full-stack Flutter engineer for product teams and Upwork clients who need a Flutter owner, not a ticket-taker. Based in Aceh, Indonesia. Open for freelance and remote roles.
+> Portfolio of Sahibul Nuzul Firdaus — Mobile App Developer and Flutter Developer for iOS and Android. Written-first and async: clear updates in writing, no calls needed. Based in Aceh, Indonesia. Open for freelance and remote roles.
 
-Sahibul ships production Flutter apps (iOS, Android, Web), Golang APIs, and cloud-backed systems on Supabase, Firebase, and AWS. Works with Cursor, Claude, and Codex for faster delivery; automated tests for quality. Featured client work: BonkBytes workflow canvas, Musopen Practice (Play Store), Cardx (appcardx.com). Personal: Nourdaily, hiQuran (65+ GitHub stars), PukatFlow.
+Sahibul ships Flutter mobile apps to the App Store and Play Store, with Flutter Web when needed and Supabase, Firebase, or Go behind them. Live client work: Musopen Practice (10K+ downloads, App Store & Play Store), GGG Delivery by GoGetGig (Play Store & US App Store), Cardx (appcardx.com), BonkBytes workflow canvas. Personal: Nourdaily, hiQuran (65+ GitHub stars), PukatFlow.
 
 ## Portfolio
 
@@ -17,16 +17,17 @@ Sahibul ships production Flutter apps (iOS, Android, Web), Golang APIs, and clou
 ## Hire & contact
 
 - [Email](mailto:sahibulnuzulfirdaus13@gmail.com): Direct contact for projects and roles.
-- [Upwork](https://www.upwork.com/freelancers/~01a4cbdaeeaac4a0f3): Freelance profile — Top Rated Plus, 5.0 rating.
+- [Upwork](https://www.upwork.com/freelancers/sahibuln): Freelance profile — Top Rated Plus, 5.0 rating.
 - [Contra](https://contra.com/sahibulnf): Independent contractor profile.
 - [LinkedIn](https://www.linkedin.com/in/sahibul-nf): Professional profile and network.
 
 ## Projects
 
+- [Musopen Practice](https://play.google.com/store/apps/details?id=com.musopen.practice): Client Flutter work — practice companion (widgets, Dynamic Island, session timer), 10K+ downloads on the Play Store and App Store. Demos: https://sahibul.dev/#demo-musopen · Case study: https://sahibul.dev/#case-musopen
+- [GGG Delivery by GoGetGig](https://gogetgig.com): Client Flutter work — redesigned an existing delivery-driver MVP, shipped features and performance fixes; live on the Play Store and US App Store.
 - [Workflow Canvas](https://sahibul.dev/#case-bonkbytes-canvas): Client Flutter Web visual workflow studio (DAG pipelines, Deno JS sandbox, YAML blueprints, realtime collab). Demos: https://sahibul.dev/#demo-canvas
-- [Musopen Practice](https://play.google.com/store/apps/details?id=com.musopen.practice): Client Flutter work — practice companion (widgets, Dynamic Island, session timer). Demos: https://sahibul.dev/#demo-musopen · Case study: https://sahibul.dev/#case-musopen
 - [Nourdaily](https://nourdaily.com): Flutter Muslim community content platform (articles, video, audio, discussions). Demo: https://sahibul.dev/#demo-nourdaily
-- [Cardx](https://appcardx.com): Sports-card collection product (Flutter + Golang + eBay). Case study: https://sahibul.dev/#case-cardx
+- [Cardx](https://appcardx.com): Sports-card collection product (Flutter iOS/web, Go API, Firebase to Supabase migration, eBay catalog). Case study: https://sahibul.dev/#case-cardx
 - [PukatFlow](https://pukatflow.netlify.app): Personal Android trip ledger for boat operators with AI-assisted entries.
 - [hiQuran on GitHub](https://github.com/sahibul-nf/hiQuran): Flutter Quran app — 65+ stars, Supabase and Firebase.
 - [solo-dev-ai-kit](https://github.com/sahibul-nf/solo-dev-ai-kit): Portable AI-assisted solo-dev workflow bootstrap.

@@ -38,7 +38,7 @@ export type ResumeContent = {
 
 const contact = {
   name: 'Sahibul Nuzul Firdaus',
-  title: 'Full-Stack Flutter Engineer',
+  title: 'Mobile App Developer | Flutter Developer (iOS & Android)',
   location: 'Aceh, Indonesia',
   email: 'sahibulnuzulfirdaus13@gmail.com',
   portfolio: 'https://sahibul.dev',
@@ -55,9 +55,9 @@ const contact = {
 /** Default export for quick imports — 1-page version */
 export const resumeData = {
   ...contact,
-  subtitle: 'Flutter · Golang · Supabase · Cursor · Claude · Codex',
+  subtitle: 'Flutter · Dart · iOS · Android · Supabase · Firebase · Go',
   summary:
-    'Full-stack Flutter engineer with 5+ years shipping production apps (iOS, Android, Web), Golang APIs, and cloud systems. I own features through release for product teams and Upwork clients — using Cursor, Claude, and Codex to move faster, with automated tests to keep quality high. Open to freelance and remote roles.',
+    'Mobile app developer and Flutter developer with 5+ years shipping production apps to the App Store and Play Store (iOS and Android) plus Flutter Web, backed by Supabase, Firebase, and Go APIs. Live work includes Musopen Practice (10K+ downloads), GGG Delivery for GoGetGig, Cardx, and BonkBytes. Written-first and async: clear updates in writing, no calls needed. Open to freelance and remote roles.',
   coreCompetencies: [
     'Flutter',
     'Dart',
@@ -81,7 +81,7 @@ export const resumeData = {
   ],
   experience: [
     {
-      role: 'Full-Stack Flutter Developer',
+      role: 'Flutter Developer (Web & Mobile)',
       company: 'BonkBytes',
       period: '2024 — Present',
       location: 'Remote',
@@ -112,11 +112,11 @@ export const resumeData = {
     },
     {
       role: 'Flutter Developer',
-      company: 'DrugLift',
+      company: 'GoGetGig (DrugLift)',
       period: 'Jun 2023 — Jun 2024',
       location: 'Remote',
       highlights: [
-        'Redesigned the DrugLift Flutter driver app for last-mile pharmacy deliveries: 4-tab shell, design system, shimmer loaders, and Flutter 3.10.6.',
+        'Redesigned the existing Flutter delivery-driver MVP (now GGG Delivery by GoGetGig, live on the Play Store and US App Store): 4-tab shell, design system, shimmer loaders, and Flutter 3.10.6.',
         'Built a Hive offline sync queue for signatures, photos, and failed-delivery retries; shipped GetX English/Indonesian localization (260+ strings).',
       ],
     },
@@ -172,9 +172,9 @@ export const resumeData = {
 /** Full history — optimized for a 2-page PDF export */
 export const resumeExtended: ResumeContent = {
   ...contact,
-  subtitle: 'Flutter · Golang · Supabase · Cursor · Claude · Codex',
+  subtitle: 'Flutter · Dart · iOS · Android · Supabase · Firebase · Go',
   summary:
-    'Full-stack Flutter engineer with 5+ years designing, building, and scaling cross-platform apps (iOS, Android, Web), Golang REST APIs, and cloud-backed systems. End-to-end product delivery for remote teams — realtime collaboration, edge execution, PostgreSQL, Redis, CI/CD. Ships faster with Cursor, Claude, and Codex; quality locked with automated tests. Open to freelance and full-time remote roles.',
+    'Mobile app developer and Flutter developer with 5+ years designing, building, and scaling apps for iOS, Android, and Web, backed by Supabase, Firebase, and Go APIs. End-to-end delivery for remote teams: native widgets, offline sync, realtime collaboration, edge functions, PostgreSQL, Redis, and CI/CD. Written-first and async; AI-assisted workflow matched with automated tests. Open to freelance and full-time remote roles.',
   coreCompetencies: [
     'Flutter',
     'Dart',
@@ -245,7 +245,7 @@ export const resumeExtended: ResumeContent = {
   ],
   experience: [
     {
-      role: 'Full-Stack Flutter Developer',
+      role: 'Flutter Developer (Web & Mobile)',
       company: 'BonkBytes',
       period: '2024 — Present',
       location: 'Remote',
@@ -279,11 +279,11 @@ export const resumeExtended: ResumeContent = {
     },
     {
       role: 'Flutter Developer',
-      company: 'DrugLift',
+      company: 'GoGetGig (DrugLift)',
       period: 'Jun 2023 — Jun 2024',
       location: 'Remote',
       highlights: [
-        'Redesigned the DrugLift Flutter driver app (Android/iOS) for last-mile pharmacy and medical-supply couriers: unified 4-tab shell, centralized theme/typography, shimmer loaders, and a Flutter 3.0 → 3.10.6 upgrade (~18k lines added / 14k deleted across 160+ files).',
+        'Redesigned the existing Flutter delivery-driver MVP (now GGG Delivery by GoGetGig, live on the Play Store and US App Store) for last-mile pharmacy and medical-supply couriers: unified 4-tab shell, centralized theme/typography, shimmer loaders, and a Flutter 3.0 → 3.10.6 upgrade.',
         'Built a Hive-backed offline request queue so proof-of-delivery signatures, doorstep photos, and failed-delivery reports persist and auto-retry on reconnect; added a driver-facing queue screen.',
         'Shipped GetX localization from scratch (English / Indonesian, 260+ strings) and tightened barcode/QR scanning with a viewport overlay, debounce, and grouped-package scans.',
       ],

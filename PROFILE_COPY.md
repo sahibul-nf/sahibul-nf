@@ -14,20 +14,19 @@ Portfolio: https://sahibul.dev
 ## LinkedIn
 
 ### Headline
-> LinkedIn: **Engineer**. Upwork title stays **Developer** (search volume).
 ```
-Full-Stack Flutter Engineer | iOS, Android & Web | Supabase, Firebase & Go | Open to Remote
+Mobile App Developer | Flutter Developer | iOS & Android · Supabase & Go
 ```
 
 ### About
 ```
-I’m a full-stack Flutter engineer (5 years) shipping production apps on iOS, Android, and Web — plus the backends behind them (Supabase, Firebase, Golang).
+I'm a mobile app developer and Flutter developer (5+ years) shipping production apps for iOS and Android — plus the backends behind them in Supabase, Firebase, and Go.
 
-I own work from architecture through release: new apps, takeovers, refactors, home-screen widgets, and Flutter Web editors. Client work includes a visual workflow studio (DAG pipelines, Deno sandbox, realtime collab), Cardx (Flutter + Go, live at appcardx.com), and Musopen Practice (WidgetKit, Glance, Live Activities — Play Store & App Store). Personal: Nourdaily, a Flutter content platform for the Muslim community.
+I build new apps, finish stalled ones, and take them to the App Store and Play Store. Live work: Musopen Practice (10K+ downloads, App Store & Play Store), GGG Delivery by GoGetGig (Play Store & US App Store), Cardx (Go API, Firebase to Supabase migration for 200 existing users, live at appcardx.com), and BonkBytes (Flutter Web workflow studio). Personal: Nourdaily, hiQuran (65+ GitHub stars), PukatFlow.
 
-I work remotely and async (written English, Loom, tickets). I ship faster with Cursor, Claude, and Codex, then lock quality with automated tests.
+I work written-first and async — clear updates in writing, no calls needed. I ship faster with Cursor, Claude, and Codex, then lock quality with automated tests.
 
-Tech: Flutter, Dart, iOS, Android, Flutter Web · Golang, TypeScript · Supabase, Firebase, PostgreSQL, Redis, REST, AWS · Riverpod, GetX
+Tech: Flutter, Dart, iOS, Android, Flutter Web · Supabase, Firebase, Go, PostgreSQL, Redis, REST · Riverpod, GetX
 
 Open to remote roles and freelance.
 Portfolio: https://sahibul.dev
@@ -85,9 +84,32 @@ Portfolio: https://sahibul.dev
 > Full reference (portfolio entries, proposal snippets, URLs): **`UPWORK_PROFILE.md`**  
 > Profile: https://www.upwork.com/freelancers/sahibuln
 
-### Title
+### Title (live since Dec 2026)
 ```
-Flutter Developer | iOS, Android, Web Apps | Supabase & Go
+Mobile App Developer | Flutter Developer | iOS & Android
+```
+Rate on profile: $20/jam; floor $16/jam. 20 skill tags set live (incl. Flutter, Dart, Mobile App Development, iOS, Android, Supabase, Firebase, Go).
+
+### Overview (live — keep in sync with Upwork)
+
+```
+I ship production Flutter apps (iOS, Android, Web) and the backends behind them — owned from architecture through App Store / Play Store release.
+
+Hire me when you need a Flutter owner, not a ticket-taker: new apps, takeovers, refactors, widgets, Golang APIs, and workflow-style editors. I move faster with Cursor, Claude, and Codex, then lock quality with automated tests and CI/CD.
+
+What I deliver
+• Flutter iOS, Android, and Web from one codebase — Riverpod / GetX, offline-first, Figma-accurate UI
+• Supabase and Firebase (auth, realtime, RLS, storage, edge functions)
+• Golang REST APIs, PostgreSQL, Redis, and third-party marketplace APIs when BaaS is not enough
+• Node-based / visual canvas engines in Flutter Web
+
+Proof (public)
+• Workflow canvas (client) — Flutter Web visual DAG studio + Deno sandbox + YAML blueprints; 102K+ LOC, 545 tests, AWS CI/CD. Feature demos on request / sahibul.dev
+• Cardx (client) — Flutter iOS/web + Golang; live collectibles product with eBay catalog and sales tracking
+• Musopen Practice (client) — practice companion for classical musicians: native widgets, Dynamic Island, session timer (Play Store + App Store)
+• Nourdaily and hiQuran — shipped Flutter products (content platform + Quran app, 65+ GitHub stars)
+
+Top Rated Plus · 5.0 · 100% Job Success. Usually reply within 24 hours.
 ```
 
 ### Overview
@@ -148,7 +170,7 @@ PukatFlow and Otonom are **personal** products, not client NDA work. Safe to lis
 
 ### Bio
 ```
-Full-Stack Flutter Engineer · Supabase · Firebase · Go · Aceh, ID
+Mobile App Developer | Flutter Developer · iOS, Android & Web · Supabase · Firebase · Go · Aceh, ID
 ```
 
 ### Website
