@@ -1,22 +1,11 @@
 @import 'tailwindcss';
+@import './styles/tokens.css';
 
-@theme {
-  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-
-  --color-ink: #0b1c24;
-  --color-ink-soft: #1a3340;
-  --color-mist: #e7f3f6;
-  --color-foam: #f5fafb;
-  --color-cyan: #2ec4d6;
-  --color-cyan-deep: #1496a8;
-  --color-cyan-strong: #0a7082;
-  --color-sand: #efe4d4;
-  --color-amber: #e8a54b;
-  --color-amber-strong: #8f530e;
-  --color-muted: #5a6f78;
-  --color-line: rgb(11 28 36 / 0.12);
-}
+/*
+ * Design tokens live in design/tokens.json and are compiled to
+ * src/styles/tokens.css by `node design/build-tokens.mjs`.
+ * Add or change a color, size, radius or shadow there, never here.
+ */
 
 @layer base {
   :root {

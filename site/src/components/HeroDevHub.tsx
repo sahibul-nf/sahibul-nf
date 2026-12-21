@@ -94,7 +94,7 @@ function StackPills({ animated = false }: { animated?: boolean }) {
 const langColors: Record<string, string> = {
   Dart: 'text-cyan-strong',
   TypeScript: 'text-amber-strong',
-  Golang: 'text-[#00ADD8]',
+  Golang: 'text-go-cyan',
 }
 
 const iconSize = 20
@@ -355,7 +355,7 @@ function ProofFrontCard() {
                 href={profile.links.upwork}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ff69b4]/35 bg-[#ff69b4]/8 px-2 py-0.5 text-[9px] font-bold tracking-wide text-[#d63384]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-pink-400/35 bg-pink-400/8 px-2 py-0.5 text-[9px] font-bold tracking-wide text-pink-700"
               >
                 <TopRatedPlusIcon size={13} className="h-3.5 w-3.5" />
                 Top Rated Plus

@@ -5,7 +5,7 @@ export function ImagePlayer({ clip }: { clip: ImageClip }) {
     <img
       src={clip.src}
       alt={clip.title}
-      className="h-full w-full object-contain bg-[#061016]"
+      className="h-full w-full object-contain bg-ink-900"
     />
   )
 }

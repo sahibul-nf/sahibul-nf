@@ -106,7 +106,7 @@ export function DemoModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#061016]/92"
+            className="absolute inset-0 bg-ink-900/92"
           />
 
           <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-5 sm:gap-5 sm:px-8 sm:py-8">

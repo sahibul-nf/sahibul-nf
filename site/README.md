@@ -1,6 +1,6 @@
 # Sahibul NF — Portfolio
 
-Personal portfolio for **Sahibul Nuzul Firdaus** (Flutter & Golang engineer).
+Personal portfolio for **Sahibul Nuzul Firdaus** (Mobile App Developer, Flutter, iOS & Android). Design tokens live in `../design/`.
 
 ## Stack
 
