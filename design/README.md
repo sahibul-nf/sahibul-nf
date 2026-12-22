@@ -7,7 +7,8 @@ One family, distinct accents. Shared tokens for the portfolio and every product 
 | [`DESIGN.md`](./DESIGN.md) | The contract: colours, type, spacing, radius, components, do's and don'ts. Same format as the Stitch `design.md` references. |
 | [`tokens.json`](./tokens.json) | Single source of truth for values. |
 | [`build-tokens.mjs`](./build-tokens.mjs) | Compiles tokens to CSS variables and a Flutter `ThemeData`. |
-| `dist/flutter/brand_tokens.dart` | Generated: `BrandColors`, `BrandSemantic`, `BrandSpacing`, `BrandRadius`, `BrandType`, `BrandTheme`. Copy into a Flutter app or point a path package at it. |
+| `dist/flutter/brand_tokens.dart` | Generated: `BrandColors`, `BrandSemantic`, `BrandSpacing`, `BrandRadius`, `BrandType`, `BrandAccent(s)`, `BrandTheme`. |
+| [`../flutter/sahibul_ui`](../flutter/sahibul_ui) | Flutter package built on these tokens: `BrandButton`, `BrandCard`, `BrandBadge`, `BrandInput`, `BrandEmptyState`, `BrandSectionHeader`, `showBrandSheet`, plus an `example/` gallery. |
 
 ## Change a token
 
@@ -42,7 +43,19 @@ MaterialApp(
 )
 ```
 
-For a product accent, copy `BrandSemantic.lightScheme` and replace `primary` with the product colour from `tokens.json`.
+Or use the published package and pick a product accent:
+
+```dart
+import 'package:sahibul_ui/sahibul_ui.dart';
+
+MaterialApp(
+  theme: BrandTheme.build().withAccent(BrandAccents.pukatflow),
+  darkTheme: BrandTheme.build(brightness: Brightness.dark)
+      .withAccent(BrandAccents.pukatflow),
+)
+```
+
+`BrandAccents` carries `core`, `nourdaily`, `hiquran`, `pukatflow` and `bonkbytes` straight from `tokens.json`. The package lives in `flutter/sahibul_ui`; run its checks with `fvm flutter analyze` and `fvm flutter test` from that folder.
 
 ## Lint the contract
 

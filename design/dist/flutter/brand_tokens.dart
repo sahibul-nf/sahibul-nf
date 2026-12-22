@@ -166,6 +166,60 @@ class BrandType {
   );
 }
 
+class BrandAccent {
+  const BrandAccent({
+    required this.name,
+    required this.accent,
+    required this.strong,
+    required this.surface,
+    required this.onSurface,
+  });
+  final String name;
+  final Color accent;
+  final Color strong;
+  final Color surface;
+  final Color onSurface;
+}
+
+class BrandAccents {
+  const BrandAccents._();
+  static const BrandAccent core = BrandAccent(
+    name: 'core',
+    accent: Color(0xFF1496A8),
+    strong: Color(0xFF0A7082),
+    surface: Color(0xFFE7F3F6),
+    onSurface: Color(0xFF0B1C24),
+  );
+  static const BrandAccent nourdaily = BrandAccent(
+    name: 'nourdaily',
+    accent: Color(0xFF1FA85C),
+    strong: Color(0xFF0F7A43),
+    surface: Color(0xFFEAF7EF),
+    onSurface: Color(0xFF0B1C24),
+  );
+  static const BrandAccent hiquran = BrandAccent(
+    name: 'hiquran',
+    accent: Color(0xFF1F8A6B),
+    strong: Color(0xFF12654C),
+    surface: Color(0xFFEEF7F2),
+    onSurface: Color(0xFF0E2B22),
+  );
+  static const BrandAccent pukatflow = BrandAccent(
+    name: 'pukatflow',
+    accent: Color(0xFFF05B53),
+    strong: Color(0xFFB93B33),
+    surface: Color(0xFFFFF0EE),
+    onSurface: Color(0xFF1A1A1A),
+  );
+  static const BrandAccent bonkbytes = BrandAccent(
+    name: 'bonkbytes',
+    accent: Color(0xFF4A6FA5),
+    strong: Color(0xFF2F4C77),
+    surface: Color(0xFFEEF2F9),
+    onSurface: Color(0xFF101B2C),
+  );
+}
+
 class BrandTheme {
   const BrandTheme._();
   static ThemeData build({Brightness brightness = Brightness.light}) {
@@ -194,6 +248,33 @@ class BrandTheme {
           side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: BrandSpacing.s6),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(BrandRadius.pill)),
+          textStyle: BrandType.label,
+        ),
+      ),
+    );
+  }
+}
+
+extension BrandAccentTheme on ThemeData {
+  /// Return a copy of this theme whose primary colour is the given product accent.
+  ThemeData withAccent(BrandAccent accent) {
+    final isLight = brightness == Brightness.light;
+    final scheme = colorScheme.copyWith(
+      primary: isLight ? accent.strong : accent.accent,
+      onPrimary: BrandColors.white,
+      primaryContainer: isLight ? accent.surface : Color.lerp(accent.surface, BrandColors.ink900, 0.82),
+      onPrimaryContainer: isLight ? accent.onSurface : BrandColors.foam,
+      secondary: accent.accent,
+    );
+    return copyWith(
+      colorScheme: scheme,
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,

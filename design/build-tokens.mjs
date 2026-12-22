@@ -182,6 +182,33 @@ for (const [name, step] of Object.entries(tokens.typography)) {
 }
 dart.push('}\n')
 
+dart.push(`class BrandAccent {`)
+dart.push(`  const BrandAccent({`)
+dart.push(`    required this.name,`)
+dart.push(`    required this.accent,`)
+dart.push(`    required this.strong,`)
+dart.push(`    required this.surface,`)
+dart.push(`    required this.onSurface,`)
+dart.push(`  });`)
+dart.push(`  final String name;`)
+dart.push(`  final Color accent;`)
+dart.push(`  final Color strong;`)
+dart.push(`  final Color surface;`)
+dart.push(`  final Color onSurface;`)
+dart.push(`}\n`)
+
+dart.push(`class BrandAccents {\n  const BrandAccents._();`)
+for (const [name, p] of Object.entries(tokens.products ?? {})) {
+  dart.push(`  static const BrandAccent ${camel(name)} = BrandAccent(`)
+  dart.push(`    name: '${name}',`)
+  dart.push(`    accent: ${dartColor(p.accent)},`)
+  dart.push(`    strong: ${dartColor(p['accent-strong'])},`)
+  dart.push(`    surface: ${dartColor(p.surface)},`)
+  dart.push(`    onSurface: ${dartColor(p['on-surface'])},`)
+  dart.push(`  );`)
+}
+dart.push('}\n')
+
 dart.push(`class BrandTheme {\n  const BrandTheme._();`)
 dart.push(`  static ThemeData ${'build'}({Brightness brightness = Brightness.light}) {`)
 dart.push(`    final scheme = brightness == Brightness.light ? BrandSemantic.lightScheme : BrandSemantic.darkScheme;`)
@@ -224,7 +251,41 @@ dart.push(`  }`)
 dart.push(`}`)
 dart.push('')
 
-mkdirSync(resolve(repo, 'design/dist/flutter'), { recursive: true })
-writeFileSync(resolve(repo, 'design/dist/flutter/brand_tokens.dart'), dart.join('\n'), 'utf8')
+dart.push(`extension BrandAccentTheme on ThemeData {`)
+dart.push(`  /// Return a copy of this theme whose primary colour is the given product accent.`)
+dart.push(`  ThemeData withAccent(BrandAccent accent) {`)
+dart.push(`    final isLight = brightness == Brightness.light;`)
+dart.push(`    final scheme = colorScheme.copyWith(`)
+dart.push(`      primary: isLight ? accent.strong : accent.accent,`)
+dart.push(`      onPrimary: BrandColors.white,`)
+dart.push(`      primaryContainer: isLight ? accent.surface : Color.lerp(accent.surface, BrandColors.ink900, 0.82),`)
+dart.push(`      onPrimaryContainer: isLight ? accent.onSurface : BrandColors.foam,`)
+dart.push(`      secondary: accent.accent,`)
+dart.push(`    );`)
+dart.push(`    return copyWith(`)
+dart.push(`      colorScheme: scheme,`)
+dart.push(`      filledButtonTheme: FilledButtonThemeData(`)
+dart.push(`        style: FilledButton.styleFrom(`)
+dart.push(`          backgroundColor: scheme.primary,`)
+dart.push(`          foregroundColor: scheme.onPrimary,`)
+dart.push(`          minimumSize: const Size(0, 48),`)
+dart.push(`          padding: const EdgeInsets.symmetric(horizontal: BrandSpacing.s6),`)
+dart.push(`          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(BrandRadius.pill)),`)
+dart.push(`          textStyle: BrandType.label,`)
+dart.push(`        ),`)
+dart.push(`      ),`)
+dart.push(`    );`)
+dart.push(`  }`)
+dart.push(`}`)
+dart.push('')
+
+const outFiles = [
+  resolve(repo, 'design/dist/flutter/brand_tokens.dart'),
+  resolve(repo, 'flutter/sahibul_ui/lib/src/tokens/brand_tokens.dart'),
+]
+for (const out of outFiles) {
+  mkdirSync(resolve(out, '..'), { recursive: true })
+  writeFileSync(out, dart.join('\n'), 'utf8')
+}
 
 console.log('tokens.css + brand_tokens.dart generated')

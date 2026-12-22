@@ -1,0 +1,19 @@
+name: sahibul_ui_example
+description: Gallery for the sahibul_ui package.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sahibul_ui:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
