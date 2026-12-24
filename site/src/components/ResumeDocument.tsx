@@ -9,6 +9,7 @@ export function ResumeDocument({
 }) {
   return (
     <article
+      data-theme="light"
       className={`resume-document resume-document--${variant} mx-auto max-w-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:rounded-xl sm:p-10 md:p-12 text-ink`}
     >
       <div className="resume-header border-b border-line pb-4 text-left">

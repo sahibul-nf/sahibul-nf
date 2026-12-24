@@ -41,6 +41,7 @@ colors:
   text-inverse: "#F5FAFB"
   accent: "#1496A8"
   accent-hover: "#0A7082"
+  accent-text: "#0A7082"
   accent-soft: "#E7F3F6"
   accent-contrast: "#FFFFFF"
   highlight: "#E8A54B"
@@ -57,6 +58,7 @@ colors:
   dark-text: "#EAF6F8"
   dark-text-muted: "#9BB3BC"
   dark-accent: "#46D3E3"
+  dark-accent-text: "#46D3E3"
   dark-highlight: "#F0B563"
 
   nourdaily-accent: "#1FA85C"

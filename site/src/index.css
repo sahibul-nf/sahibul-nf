@@ -8,10 +8,6 @@
  */
 
 @layer base {
-  :root {
-    color-scheme: light;
-  }
-
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
@@ -22,8 +18,8 @@
     min-height: 100vh;
     overflow-x: clip;
     font-family: var(--font-body);
-    color: var(--color-ink);
-    background: var(--color-foam);
+    color: var(--color-text);
+    background: var(--color-canvas);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -36,8 +32,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-cyan) 45%, white);
-    color: var(--color-ink);
+    background: color-mix(in oklab, var(--color-accent) 30%, var(--color-canvas));
+    color: var(--color-text);
   }
 
   a {
@@ -47,6 +43,11 @@
 
   button {
     font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 }
 
@@ -69,6 +70,17 @@
 
   .prerender a {
     color: #0a7082;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .prerender {
+      color: #eaf6f8;
+      background: #071319;
+    }
+
+    .prerender a {
+      color: #46d3e3;
+    }
   }
 
   html.js .prerender {
@@ -130,6 +142,10 @@
   @page {
     margin: 0.65cm 0.7cm;
     size: A4 portrait;
+  }
+
+  html {
+    color-scheme: light !important;
   }
 
   body {

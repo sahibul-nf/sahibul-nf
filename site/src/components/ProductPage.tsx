@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ThemeToggle } from './ThemeToggle'
 import { productOrder, products, type Product } from '../data/products'
 
 function ArrowIcon() {
@@ -14,6 +15,8 @@ export function ProductPage({ product }: { product: Product }) {
     '--pa': product.accent,
     '--pa-strong': product.accentStrong,
     '--pa-surface': product.surface,
+    '--pa-text': `light-dark(${product.accentStrong}, color-mix(in oklab, ${product.accent} 75%, white))`,
+    '--pa-chip': `light-dark(${product.surface}, color-mix(in oklab, ${product.accent} 16%, transparent))`,
   } as CSSProperties
 
   const others = productOrder.filter((id) => id !== product.id).map((id) => products[id])
@@ -21,41 +24,44 @@ export function ProductPage({ product }: { product: Product }) {
   return (
     <div style={style} className="min-h-screen bg-canvas font-body text-text antialiased">
       <header className="mx-auto flex w-full max-w-[1180px] items-center justify-between px-5 py-5 md:px-12">
-        <a href="/" className="font-display text-[15px] font-bold tracking-[0.14em] text-ink" aria-label="Sahibul NF home">
+        <a href="/" className="font-display text-[15px] font-bold tracking-[0.14em] text-text" aria-label="Sahibul NF home">
           SAHIBUL NF
         </a>
-        <a
-          href="/#contact"
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-foam transition-opacity hover:opacity-85"
-        >
-          Hire me
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="/#contact"
+            className="rounded-full bg-surface-inverse px-5 py-2.5 text-sm font-semibold text-text-inverse transition-opacity hover:opacity-85"
+          >
+            Hire me
+          </a>
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-[1180px] px-5 pb-16 md:px-12">
         <section className="pb-12 pt-6 md:pb-16 md:pt-12">
           <p
             className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em]"
-            style={{ background: 'var(--pa-surface)', color: 'var(--pa-strong)' }}
+            style={{ background: 'var(--pa-chip)', color: 'var(--pa-text)' }}
           >
             <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--pa)' }} />
             {product.eyebrow}
           </p>
 
-          <h1 className="mt-5 font-display text-[48px] font-bold leading-[0.96] tracking-[-0.03em] text-ink md:text-[84px]">
+          <h1 className="mt-5 font-display text-[48px] font-bold leading-[0.96] tracking-[-0.03em] text-text md:text-[84px]">
             {product.name}
           </h1>
 
-          <p className="mt-6 max-w-[30ch] text-[22px] font-medium leading-[1.28] tracking-[-0.01em] text-ink-soft md:max-w-[34ch] md:text-[30px]">
+          <p className="mt-6 max-w-[30ch] text-[22px] font-medium leading-[1.28] tracking-[-0.01em] text-text-soft md:max-w-[34ch] md:text-[30px]">
             {product.promise}
           </p>
 
-          <p className="mt-5 max-w-[64ch] text-[17px] leading-[1.65] text-muted">{product.intro}</p>
+          <p className="mt-5 max-w-[64ch] text-[17px] leading-[1.65] text-text-muted">{product.intro}</p>
 
           {product.quote ? (
             <figure className="mt-7 max-w-[62ch] border-l-2 pl-4" style={{ borderColor: 'var(--pa)' }}>
-              <blockquote className="text-[17px] font-semibold leading-[1.45] text-ink">“{product.quote.text}”</blockquote>
-              <figcaption className="mt-1 text-sm text-muted">{product.quote.source}</figcaption>
+              <blockquote className="text-[17px] font-semibold leading-[1.45] text-text">“{product.quote.text}”</blockquote>
+              <figcaption className="mt-1 text-sm text-text-muted">{product.quote.source}</figcaption>
             </figure>
           ) : null}
 
@@ -79,7 +85,7 @@ export function ProductPage({ product }: { product: Product }) {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 text-sm font-semibold text-ink transition-colors hover:border-border-strong"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 text-sm font-semibold text-text transition-colors hover:border-border-strong"
                 >
                   {link.label}
                   <ArrowIcon />
@@ -88,10 +94,10 @@ export function ProductPage({ product }: { product: Product }) {
             )}
           </div>
 
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-muted">
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-text-muted">
             {product.proofs.map((proof) => (
               <li key={proof} className="flex items-center gap-2">
-                <span aria-hidden className="h-1 w-1 rounded-full" style={{ background: 'var(--pa-strong)' }} />
+                <span aria-hidden className="h-1 w-1 rounded-full" style={{ background: 'var(--pa-text)' }} />
                 {proof}
               </li>
             ))}
@@ -112,10 +118,10 @@ export function ProductPage({ product }: { product: Product }) {
         </section>
 
         <section className="pt-16 md:pt-24">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: 'var(--pa-strong)' }}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: 'var(--pa-text)' }}>
             What it does
           </p>
-          <h2 className="mt-3 max-w-[22ch] font-display text-[32px] font-bold leading-[1.06] tracking-[-0.02em] text-ink md:text-[44px]">
+          <h2 className="mt-3 max-w-[22ch] font-display text-[32px] font-bold leading-[1.06] tracking-[-0.02em] text-text md:text-[44px]">
             Three things it does well.
           </h2>
 
@@ -124,22 +130,22 @@ export function ProductPage({ product }: { product: Product }) {
               <article key={feature.title} className="rounded-[20px] border border-border bg-surface p-6">
                 <span
                   className="font-display text-[13px] font-bold tracking-[0.08em]"
-                  style={{ color: 'var(--pa-strong)' }}
+                  style={{ color: 'var(--pa-text)' }}
                 >
                   0{index + 1}
                 </span>
-                <h3 className="mt-3 text-[19px] font-semibold leading-[1.25] tracking-[-0.01em] text-ink">{feature.title}</h3>
-                <p className="mt-2 text-[15px] leading-[1.6] text-muted">{feature.text}</p>
+                <h3 className="mt-3 text-[19px] font-semibold leading-[1.25] tracking-[-0.01em] text-text">{feature.title}</h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-text-muted">{feature.text}</p>
               </article>
             ))}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-2">
-            <span className="text-[13px] font-semibold text-ink">Built with</span>
+            <span className="text-[13px] font-semibold text-text">Built with</span>
             {product.stack.map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-border bg-surface px-3 py-1 text-[12px] font-semibold text-ink-soft"
+                className="rounded-full border border-border bg-surface px-3 py-1 text-[12px] font-semibold text-text-soft"
               >
                 {item}
               </span>
@@ -147,7 +153,7 @@ export function ProductPage({ product }: { product: Product }) {
           </div>
         </section>
 
-        <section className="mt-16 overflow-hidden rounded-[28px] bg-ink-900 px-6 py-11 text-foam md:mt-24 md:px-14 md:py-14">
+        <section className="mt-16 overflow-hidden rounded-[28px] border border-border bg-ink-900 px-6 py-11 text-foam md:mt-24 md:px-14 md:py-14">
           <h2 className="max-w-[20ch] font-display text-[32px] font-bold leading-[1.05] tracking-[-0.02em] md:text-[46px]">
             Need an app like this?
           </h2>
@@ -173,7 +179,7 @@ export function ProductPage({ product }: { product: Product }) {
         </section>
 
         <section aria-label="More products" className="mt-14 md:mt-20">
-          <h2 className="text-[13px] font-bold uppercase tracking-[0.14em] text-muted">More products</h2>
+          <h2 className="text-[13px] font-bold uppercase tracking-[0.14em] text-text-muted">More products</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {others.map((other) => (
               <a
@@ -182,12 +188,12 @@ export function ProductPage({ product }: { product: Product }) {
                 className="group flex items-center justify-between gap-4 rounded-[18px] border border-border bg-surface px-5 py-4 transition-colors hover:border-border-strong"
               >
                 <span>
-                  <span className="block text-[17px] font-semibold tracking-[-0.01em] text-ink">{other.name}</span>
-                  <span className="mt-0.5 block text-[13px] text-muted">{other.eyebrow}</span>
+                  <span className="block text-[17px] font-semibold tracking-[-0.01em] text-text">{other.name}</span>
+                  <span className="mt-0.5 block text-[13px] text-text-muted">{other.eyebrow}</span>
                 </span>
                 <span
                   className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform group-hover:translate-x-0.5"
-                  style={{ background: 'var(--pa-surface)', color: 'var(--pa-strong)' }}
+                  style={{ background: 'var(--pa-chip)', color: 'var(--pa-text)' }}
                 >
                   <ArrowIcon />
                 </span>
@@ -198,12 +204,12 @@ export function ProductPage({ product }: { product: Product }) {
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-[13px] text-muted md:px-12">
+        <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-[13px] text-text-muted md:px-12">
           <span>© {new Date().getFullYear()} Sahibul Nuzul Firdaus · Aceh, Indonesia</span>
           <span className="flex gap-5">
-            <a className="hover:text-ink" href="/">Portfolio</a>
-            <a className="hover:text-ink" href="https://github.com/sahibul-nf" target="_blank" rel="noreferrer">GitHub</a>
-            <a className="hover:text-ink" href="https://www.linkedin.com/in/sahibul-nf" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="hover:text-text" href="/">Portfolio</a>
+            <a className="hover:text-text" href="https://github.com/sahibul-nf" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="hover:text-text" href="https://www.linkedin.com/in/sahibul-nf" target="_blank" rel="noreferrer">LinkedIn</a>
           </span>
         </div>
       </footer>

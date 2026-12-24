@@ -92,6 +92,17 @@ const darkVars = (indent) =>
     .map(([name, value]) => `${indent}--color-${name}: ${value};`)
     .join('\n')
 
+// Lets a subtree stay light inside a dark page (printed resume "paper").
+css.push('[data-theme="light"] {')
+css.push('  color-scheme: light;')
+css.push(
+  Object.entries(tokens.color.semantic.light)
+    .map(([name, value]) => `  --color-${name}: ${value};`)
+    .join('\n'),
+)
+css.push('}')
+css.push('')
+
 css.push('[data-theme="dark"],\n.theme-dark {')
 css.push('  color-scheme: dark;')
 css.push(darkVars('  '))

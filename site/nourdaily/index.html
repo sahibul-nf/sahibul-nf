@@ -20,7 +20,8 @@
     <meta name="twitter:title" content="Nourdaily — A calm daily feed for Muslim readers | Sahibul NF" />
     <meta name="twitter:description" content="Nourdaily is a Flutter content platform for the Muslim community: curated articles, video and audio in one feed, with discussions, upvotes and a personal reading journey." />
     <meta name="twitter:image" content="https://sahibul.dev/images/nourdaily/app.jpg" />
-    <meta name="theme-color" content="#1496a8" />
+    <meta name="theme-color" content="#f5fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071319" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +31,14 @@
     <title>Nourdaily — A calm daily feed for Muslim readers | Sahibul NF</title>
     <script>
       document.documentElement.classList.add('js')
+      // Set the theme before first paint; 'auto' follows the system setting.
+      ;(function () {
+        var saved
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (e) {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'auto'
+      })()
     </script>
   </head>
   <body data-product="nourdaily">

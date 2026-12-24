@@ -6,7 +6,9 @@ import { demoActionLabel } from '../lib/demo'
 import { easeOut, viewportOnce } from '../lib/motion'
 import { ProjectMedia } from './ProjectMedia'
 
-const featured: Array<(typeof projects)[number]> = projects.filter((project) => project.featured)
+const featured: Array<(typeof projects)[number]> = projects.filter(
+  (project) => project.featured && project.id !== 'musopen',
+)
 const moreWork = projects.filter((project) => !project.featured)
 
 function PlayDemoBadge({ compact = false, label }: { compact?: boolean; label: string }) {
@@ -92,7 +94,7 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
       aria-label="More work"
       tabIndex={0}
       onKeyDown={handleStripKeyDown}
-      className={`scrollbar-hide mt-8 flex gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 snap-x snap-mandatory pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-strong/40 focus-visible:ring-offset-2 focus-visible:ring-offset-foam md:scroll-px-8 ${
+      className={`scrollbar-hide mt-8 flex gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 snap-x snap-mandatory pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas md:scroll-px-8 ${
         showFade ? 'more-work-strip-fade' : ''
       }`}
     >
@@ -101,10 +103,10 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
         const openDemo = () =>
           onOpenDemo({ id: project.id, title: project.title, clips: project.demos })
         const cardClass =
-          'group w-[min(72vw,16.5rem)] shrink-0 snap-start rounded-xl text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-strong/50 focus-visible:ring-offset-2 focus-visible:ring-offset-foam'
+          'group w-[min(72vw,16.5rem)] shrink-0 snap-start rounded-xl text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas'
 
         const media = (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-mist">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface-muted">
             <ProjectMedia src={project.image} title={project.title} />
             {hasDemos ? <PlayDemoBadge compact label={demoActionLabel(project.demos)} /> : null}
           </div>
@@ -119,19 +121,19 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
               {hasDemos && pageHref ? (
                 <a
                   href={pageHref}
-                  className="font-display text-lg font-bold text-ink decoration-cyan-strong/60 underline-offset-4 hover:underline"
+                  className="font-display text-lg font-bold text-text decoration-accent underline-offset-4 hover:underline"
                 >
                   {project.title}
                 </a>
               ) : (
-                <span className="font-display text-lg font-bold text-ink">{project.title}</span>
+                <span className="font-display text-lg font-bold text-text">{project.title}</span>
               )}
-              <span className="text-xs text-muted">{project.year}</span>
+              <span className="text-xs text-text-muted">{project.year}</span>
             </div>
             {pageHref ? (
               <a
                 href={pageHref}
-                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-cyan-strong hover:underline"
+                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-accent-text hover:underline"
                 aria-label={`${project.title}, read the product page`}
               >
                 Product page <span aria-hidden>→</span>
@@ -146,7 +148,7 @@ function MoreWorkStrip({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => v
               <button
                 type="button"
                 onClick={openDemo}
-                className="block w-full rounded-xl text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-strong/50 focus-visible:ring-offset-2 focus-visible:ring-offset-foam"
+                className="block w-full rounded-xl text-left transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 aria-label={`${project.title}, watch demo`}
               >
                 {media}
@@ -195,7 +197,7 @@ function ProjectLinks({
       {caseHref ? (
         <a
           href={caseHref}
-          className="inline-flex items-center gap-2 text-cyan-strong transition-transform duration-300 hover:translate-x-1"
+          className="inline-flex items-center gap-2 text-accent-text transition-transform duration-300 hover:translate-x-1"
         >
           Case study
           <span aria-hidden>→</span>
@@ -206,7 +208,7 @@ function ProjectLinks({
           href={externalHref}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 text-cyan-strong transition-transform duration-300 hover:translate-x-1"
+          className="inline-flex items-center gap-2 text-accent-text transition-transform duration-300 hover:translate-x-1"
         >
           {project.live ? 'Repo' : 'View'}
           <span aria-hidden>→</span>
@@ -217,7 +219,7 @@ function ProjectLinks({
           href={project.live}
           target="_blank"
           rel="noreferrer"
-          className="text-muted transition-colors duration-300 hover:text-ink"
+          className="text-text-muted transition-colors duration-300 hover:text-text"
         >
           {liveLinkLabel(project.live)}
         </a>
@@ -226,19 +228,19 @@ function ProjectLinks({
         <button
           type="button"
           onClick={() => onOpenDemo({ id: project.id, title: project.title, clips: project.demos })}
-          className="text-muted transition-colors duration-300 hover:text-ink"
+          className="text-text-muted transition-colors duration-300 hover:text-text"
         >
           {demoActionLabel(project.demos)}
         </button>
       ) : null}
-      {project.stars ? <span className="text-muted">{project.stars}★ on GitHub</span> : null}
+      {project.stars ? <span className="text-text-muted">{project.stars}★ on GitHub</span> : null}
     </div>
   )
 }
 
 export function Work({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => void }) {
   return (
-    <section id="work" className="relative scroll-mt-24 overflow-x-clip bg-foam py-20 md:py-28">
+    <section id="work" className="relative scroll-mt-20 overflow-x-clip bg-canvas py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <motion.div
           className="max-w-2xl"
@@ -247,111 +249,56 @@ export function Work({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => voi
           viewport={viewportOnce}
           transition={{ duration: 0.7, ease: easeOut }}
         >
-          <p className="text-sm font-semibold tracking-[0.18em] text-cyan-strong uppercase">
+          <p className="text-sm font-semibold tracking-[0.18em] text-accent-text uppercase">
             Selected work
           </p>
-          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-ink md:text-5xl">
-            Client products first
+          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-text md:text-5xl">
+            More client products
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-muted">
-            Three client products up front. Personal apps scroll in a compact row below.
+          <p className="mt-4 max-w-xl text-lg text-text-muted">
+            A browser workflow studio and a collectibles platform. Personal apps scroll in a compact row below.
           </p>
         </motion.div>
 
-        <div className="mt-12 space-y-14 md:mt-14 md:space-y-16">
-          {featured.map((project, index) => {
-            const mediaFromRight = index % 2 === 1
-            const hasDemos = project.demos.length > 0
-            const openDemo = () =>
-              onOpenDemo({ id: project.id, title: project.title, clips: project.demos })
-
-            return (
-              <article
-                key={project.id}
-                className="group grid items-center gap-6 md:grid-cols-12 md:gap-10"
+        <div className="mt-12 grid gap-12 md:mt-14 md:grid-cols-2 md:gap-8">
+          {featured.map((project, index) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportOnce}
+              transition={{ duration: 0.7, delay: index * 0.08, ease: easeOut }}
+              className="group min-w-0"
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenDemo({ id: project.id, title: project.title, clips: project.demos })
+                }
+                aria-label={`${project.title}, ${demoActionLabel(project.demos)}`}
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-border bg-surface-muted"
               >
-                {hasDemos ? (
-                  <motion.button
-                    type="button"
-                    onClick={openDemo}
-                    initial={{ opacity: 0, x: mediaFromRight ? 48 : -48 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={viewportOnce}
-                    transition={{ duration: 0.8, ease: easeOut }}
-                    whileHover={{ y: -4 }}
-                    className={`relative min-w-0 overflow-hidden text-left md:col-span-7 ${
-                      mediaFromRight ? 'md:order-2' : ''
-                    }`}
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-mist">
-                      <ProjectMedia
-                        src={project.image}
-                        title={project.title}
-                        fit={project.id === 'musopen' ? 'contain' : 'cover'}
-                      />
-                      <PlayDemoBadge label={demoActionLabel(project.demos)} />
-                    </div>
-                  </motion.button>
-                ) : (
-                  <motion.a
-                    href={project.caseStudyId ? `#case-${project.caseStudyId}` : project.href}
-                    target={project.href.startsWith('http') ? '_blank' : undefined}
-                    rel={project.href.startsWith('http') ? 'noreferrer' : undefined}
-                    initial={{ opacity: 0, x: mediaFromRight ? 48 : -48 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={viewportOnce}
-                    transition={{ duration: 0.8, ease: easeOut }}
-                    whileHover={{ y: -4 }}
-                    className={`relative min-w-0 overflow-hidden md:col-span-7 ${
-                      mediaFromRight ? 'md:order-2' : ''
-                    }`}
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-mist">
-                      <ProjectMedia
-                        src={project.image}
-                        title={project.title}
-                        fit={project.id === 'musopen' ? 'contain' : 'cover'}
-                      />
-                    </div>
-                  </motion.a>
-                )}
-
-                <motion.div
-                  initial={{ opacity: 0, x: mediaFromRight ? -36 : 36 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={viewportOnce}
-                  transition={{ duration: 0.75, delay: 0.08, ease: easeOut }}
-                  className={`min-w-0 md:col-span-5 ${mediaFromRight ? 'md:order-1' : ''}`}
-                >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
-                      {project.title}
-                    </h3>
-                    <span className="text-sm text-muted">{project.year}</span>
-                  </div>
-                  <p className="mt-3 text-base leading-relaxed break-words text-muted">
-                    {project.blurb}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-soft">
-                    {project.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="after:ml-4 after:text-line after:content-['/'] last:after:content-none"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  <ProjectLinks project={project} onOpenDemo={onOpenDemo} />
-                </motion.div>
-              </article>
-            )
-          })}
+                <ProjectMedia src={project.image} title={project.title} />
+                <PlayDemoBadge label={demoActionLabel(project.demos)} />
+              </button>
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-text md:text-3xl">
+                  {project.title}
+                </h3>
+                <span className="text-sm text-text-muted">{project.year}</span>
+              </div>
+              <p className="mt-3 text-base leading-relaxed break-words text-text-muted">
+                {project.blurb}
+              </p>
+              <p className="mt-3 text-sm text-text-soft">{project.tags.join(' · ')}</p>
+              <ProjectLinks project={project} onOpenDemo={onOpenDemo} />
+            </motion.article>
+          ))}
         </div>
 
-        <div className="mt-16 border-t border-line pt-10 md:mt-20">
-          <h3 className="font-display text-2xl font-bold tracking-tight text-ink">More work</h3>
-          <p className="mt-2 max-w-xl text-muted">
+        <div className="mt-16 border-t border-border pt-10 md:mt-20">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-text">More work</h3>
+          <p className="mt-2 max-w-xl text-text-muted">
             Personal products and smaller shipped apps — swipe or scroll for more.
           </p>
           <MoreWorkStrip onOpenDemo={onOpenDemo} />

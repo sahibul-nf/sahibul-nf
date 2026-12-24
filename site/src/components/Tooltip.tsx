@@ -53,7 +53,7 @@ export function Tooltip({
       <span
         id={id}
         role="tooltip"
-        className={`pointer-events-none absolute ${position} z-50 w-max max-w-[14rem] rounded-lg border border-line/80 bg-ink px-2 py-1.5 text-left text-[10px] leading-snug font-medium text-foam opacity-0 shadow-lg transition-opacity duration-150 group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100`}
+        className={`pointer-events-none absolute ${position} z-50 w-max max-w-[14rem] rounded-lg border border-border bg-surface-inverse px-2 py-1.5 text-left text-[10px] leading-snug font-medium text-text-inverse opacity-0 shadow-lg transition-opacity duration-150 group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100`}
       >
         {content}
       </span>

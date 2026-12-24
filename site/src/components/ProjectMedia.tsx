@@ -34,14 +34,11 @@ export function ProjectMedia({ src, title, fit = 'cover' }: ProjectMediaProps) {
         src={src}
         alt={`${title} preview`}
         className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-          isContain ? 'object-contain bg-foam' : 'object-cover'
+          isContain ? 'object-contain bg-surface-muted' : 'object-cover'
         }`}
         loading="lazy"
         onError={() => setFailed(true)}
       />
-      {isContain ? null : (
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
-      )}
     </>
   )
 }

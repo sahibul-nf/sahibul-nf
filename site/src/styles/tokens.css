@@ -57,6 +57,7 @@
   --color-border-strong: rgba(11, 28, 36, 0.24);
   --color-accent: #1496A8;
   --color-accent-hover: #0A7082;
+  --color-accent-text: #0A7082;
   --color-accent-soft: #E7F3F6;
   --color-accent-contrast: #FFFFFF;
   --color-highlight: #E8A54B;
@@ -174,6 +175,31 @@
   --product-bonkbytes-surface: #EEF2F9;
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+  --color-canvas: #F5FAFB;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E7F3F6;
+  --color-surface-warm: #EFE4D4;
+  --color-surface-inverse: #0B1C24;
+  --color-text: #0B1C24;
+  --color-text-soft: #1A3340;
+  --color-text-muted: #5A6F78;
+  --color-text-inverse: #F5FAFB;
+  --color-border: rgba(11, 28, 36, 0.12);
+  --color-border-strong: rgba(11, 28, 36, 0.24);
+  --color-accent: #1496A8;
+  --color-accent-hover: #0A7082;
+  --color-accent-text: #0A7082;
+  --color-accent-soft: #E7F3F6;
+  --color-accent-contrast: #FFFFFF;
+  --color-highlight: #E8A54B;
+  --color-highlight-strong: #8F530E;
+  --color-success: #1F8A6B;
+  --color-danger: #B4333F;
+  --color-focus: #0A7082;
+}
+
 [data-theme="dark"],
 .theme-dark {
   color-scheme: dark;
@@ -190,6 +216,7 @@
   --color-border-strong: rgba(231, 243, 246, 0.28);
   --color-accent: #46D3E3;
   --color-accent-hover: #77E3EF;
+  --color-accent-text: #46D3E3;
   --color-accent-soft: #103039;
   --color-accent-contrast: #04252C;
   --color-highlight: #F0B563;
@@ -215,6 +242,7 @@
     --color-border-strong: rgba(231, 243, 246, 0.28);
     --color-accent: #46D3E3;
     --color-accent-hover: #77E3EF;
+    --color-accent-text: #46D3E3;
     --color-accent-soft: #103039;
     --color-accent-contrast: #04252C;
     --color-highlight: #F0B563;

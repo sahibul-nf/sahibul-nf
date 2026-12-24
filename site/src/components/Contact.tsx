@@ -53,8 +53,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
       <div id="walkthrough" className="h-0 scroll-mt-24" />
-      <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_10%,#9fe7f0_0%,#e7f3f6_40%,#f5fafb_100%)]" />
-      <div className="absolute inset-0 opacity-25 grain" />
+      <div className="absolute inset-0 bg-surface-muted" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12 md:px-8">
         <motion.div
@@ -64,25 +63,25 @@ export function Contact() {
           viewport={viewportOnce}
           transition={{ duration: 0.7, ease: easeOut }}
         >
-          <p className="text-sm font-semibold tracking-[0.18em] text-cyan-strong uppercase">
+          <p className="text-sm font-semibold tracking-[0.18em] text-accent-text uppercase">
             Contact
           </p>
-          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-text md:text-5xl">
             Let’s build the next release
           </h2>
-          <p className="mt-4 text-lg text-muted">
+          <p className="mt-4 text-lg text-text-muted">
             {profile.availability}. Tell me about the product, the stack, and the timeline.
           </p>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-muted">
+          <p className="mt-3 max-w-md text-base leading-relaxed text-text-muted">
             Typical scope: Flutter feature work through full app + API — new products, takeovers,
             refactors, widgets, and backend integrations.
           </p>
-          <p className="mt-3 text-sm font-semibold text-cyan-strong">{profile.responseTime}</p>
+          <p className="mt-3 text-sm font-semibold text-accent-text">{profile.responseTime}</p>
 
           <div className="mt-8 space-y-3 text-sm">
             <a
               href={profile.links.email}
-              className="block font-semibold text-ink transition-colors hover:text-cyan-strong"
+              className="block font-semibold text-text transition-colors hover:text-accent-text"
             >
               {profile.email}
             </a>
@@ -90,7 +89,7 @@ export function Contact() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="block text-muted transition-colors hover:text-ink"
+              className="block text-text-muted transition-colors hover:text-text"
             >
               LinkedIn
             </a>
@@ -98,7 +97,7 @@ export function Contact() {
               href={profile.links.upwork}
               target="_blank"
               rel="noreferrer"
-              className="block text-muted transition-colors hover:text-ink"
+              className="block text-text-muted transition-colors hover:text-text"
             >
               Upwork
             </a>
@@ -106,7 +105,7 @@ export function Contact() {
               href={profile.links.github}
               target="_blank"
               rel="noreferrer"
-              className="block text-muted transition-colors hover:text-ink"
+              className="block text-text-muted transition-colors hover:text-text"
             >
               GitHub
             </a>
@@ -134,36 +133,36 @@ export function Contact() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block sm:col-span-1">
-              <span className="mb-2 block text-sm font-medium text-ink">Name</span>
+              <span className="mb-2 block text-sm font-medium text-text">Name</span>
               <input
                 required
                 name="name"
                 type="text"
-                className="w-full border-b border-line bg-transparent px-0 py-3 outline-none transition-[border-color] duration-300 focus:border-cyan-deep"
+                className="w-full border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
                 placeholder="Your name"
               />
             </label>
             <label className="block sm:col-span-1">
-              <span className="mb-2 block text-sm font-medium text-ink">Email</span>
+              <span className="mb-2 block text-sm font-medium text-text">Email</span>
               <input
                 required
                 name="email"
                 type="email"
-                className="w-full border-b border-line bg-transparent px-0 py-3 outline-none transition-[border-color] duration-300 focus:border-cyan-deep"
+                className="w-full border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
                 placeholder="you@company.com"
               />
             </label>
           </div>
 
           <label className="mt-5 block">
-            <span className="mb-2 block text-sm font-medium text-ink">Project</span>
+            <span className="mb-2 block text-sm font-medium text-text">Project</span>
             <textarea
               required
               name="message"
               rows={5}
               value={message}
               onChange={(event) => setMessage(event.target.value)}
-              className="w-full resize-y border-b border-line bg-transparent px-0 py-3 outline-none transition-[border-color] duration-300 focus:border-cyan-deep"
+              className="w-full resize-y border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
               placeholder="What are we building?"
             />
           </label>
@@ -175,7 +174,7 @@ export function Contact() {
               disabled={status === 'sending'}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="rounded-full bg-ink px-7 py-3 text-sm font-semibold text-foam hover:bg-ink-soft disabled:opacity-60"
+              className="rounded-full bg-surface-inverse px-7 py-3 text-sm font-semibold text-text-inverse hover:opacity-85 disabled:opacity-60"
               style={{
                 transition: 'transform 180ms ease, background-color 300ms ease, opacity 300ms ease',
               }}
@@ -190,7 +189,7 @@ export function Contact() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  className="text-sm text-cyan-strong"
+                  className="text-sm text-accent-text"
                 >
                   Thanks — I’ll get back to you soon.
                 </motion.p>
@@ -201,7 +200,7 @@ export function Contact() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  className="text-sm text-amber-strong"
+                  className="text-sm text-highlight-strong"
                 >
                   Couldn’t send via form — email me at {profile.email}.
                 </motion.p>

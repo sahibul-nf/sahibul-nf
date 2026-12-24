@@ -20,7 +20,8 @@
     <meta name="twitter:title" content="hiQuran — A digital Quran with prayer times and tafsir | Sahibul NF" />
     <meta name="twitter:description" content="hiQuran is a Flutter app for reading the Quran with prayer times and tafsir in a calm interface. Open source on GitHub with 65+ stars, built with Flutter, GetX, Supabase and Firebase." />
     <meta name="twitter:image" content="https://sahibul.dev/images/hiquran.jpg" />
-    <meta name="theme-color" content="#1496a8" />
+    <meta name="theme-color" content="#f5fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071319" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +31,14 @@
     <title>hiQuran — A digital Quran with prayer times and tafsir | Sahibul NF</title>
     <script>
       document.documentElement.classList.add('js')
+      // Set the theme before first paint; 'auto' follows the system setting.
+      ;(function () {
+        var saved
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (e) {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'auto'
+      })()
     </script>
   </head>
   <body data-product="hiquran">

@@ -83,7 +83,7 @@ export default function App() {
       <div className="min-h-svh">
         <Nav onOpenResume={handleOpenResume} />
         <main>
-          <Hero />
+          <Hero onOpenDemo={handleOpenDemo} />
           <Work onOpenDemo={handleOpenDemo} />
           <CaseStudies onOpenDemo={handleOpenDemo} />
           <Notes />

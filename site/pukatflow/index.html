@@ -20,7 +20,8 @@
     <meta name="twitter:title" content="PukatFlow — A boat cash book for Toke Boat operators | Sahibul NF" />
     <meta name="twitter:description" content="PukatFlow is a personal Flutter Android pilot ledger for Toke Boat operators: trip and vessel tracking, cash book, AI-assisted entries, and profit-sharing notes ready for WhatsApp." />
     <meta name="twitter:image" content="https://sahibul.dev/images/pukatflow/hero.png" />
-    <meta name="theme-color" content="#1496a8" />
+    <meta name="theme-color" content="#f5fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071319" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +31,14 @@
     <title>PukatFlow — A boat cash book for Toke Boat operators | Sahibul NF</title>
     <script>
       document.documentElement.classList.add('js')
+      // Set the theme before first paint; 'auto' follows the system setting.
+      ;(function () {
+        var saved
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (e) {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'auto'
+      })()
     </script>
   </head>
   <body data-product="pukatflow">

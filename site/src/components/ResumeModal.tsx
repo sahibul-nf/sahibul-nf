@@ -56,23 +56,23 @@ export function ResumeModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 20 }}
             transition={{ duration: 0.3, ease: easeOut }}
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-foam shadow-2xl shadow-ink/40"
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-canvas shadow-2xl shadow-black/40"
           >
-            <div className="resume-modal-header border-b border-line bg-foam/90 px-5 py-4 backdrop-blur-sm sm:px-8">
+            <div className="resume-modal-header border-b border-border bg-canvas/90 px-5 py-4 backdrop-blur-sm sm:px-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="h-3 w-3 rounded-full bg-cyan-deep animate-pulse" />
+                  <span className="h-3 w-3 rounded-full bg-accent animate-pulse" />
                   <div>
-                    <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
+                    <h3 className="font-display text-lg font-bold text-text sm:text-xl">
                       Resume / Curriculum Vitae
                     </h3>
-                    <p className="mt-0.5 text-xs text-muted">{variantMeta[variant].hint}</p>
+                    <p className="mt-0.5 text-xs text-text-muted">{variantMeta[variant].hint}</p>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <div
-                    className="inline-flex rounded-full border border-line bg-foam p-1"
+                    className="inline-flex rounded-full border border-border bg-canvas p-1"
                     role="tablist"
                     aria-label="Resume version"
                   >
@@ -85,8 +85,8 @@ export function ResumeModal({
                         onClick={() => setVariant(key)}
                         className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                           variant === key
-                            ? 'bg-ink text-foam'
-                            : 'text-muted hover:text-ink'
+                            ? 'bg-surface-inverse text-text-inverse'
+                            : 'text-text-muted hover:text-text'
                         }`}
                       >
                         {variantMeta[key].label}
@@ -98,7 +98,7 @@ export function ResumeModal({
                     type="button"
                     onClick={handlePrint}
                     disabled={isPrinting}
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan-deep px-4 py-2 text-xs font-semibold text-foam shadow-sm transition-all hover:bg-cyan-deep/90 hover:shadow sm:text-sm"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent-text px-4 py-2 text-xs font-semibold text-canvas shadow-sm transition-all hover:opacity-90 hover:shadow sm:text-sm"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -122,7 +122,7 @@ export function ResumeModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close modal"
-                    className="rounded-full p-2 text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+                    className="rounded-full p-2 text-text-muted transition-colors hover:bg-surface-muted hover:text-text"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
