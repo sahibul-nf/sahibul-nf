@@ -1,62 +1,43 @@
 import { motion } from 'framer-motion'
 import { testimonials } from '../data/profile'
-import { easeOut, viewportOnce } from '../lib/motion'
+import { reveal } from '../lib/motion'
+import { container, section } from '../lib/ui'
 
 export function Notes() {
+  const [main, ...rest] = testimonials
+
   return (
-    <section id="notes" className="relative scroll-mt-24 overflow-x-clip bg-canvas py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <motion.div
-          className="max-w-2xl"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.7, ease: easeOut }}
-        >
-          <p className="text-sm font-semibold tracking-[0.18em] text-accent-text uppercase">
-            Notes
+    <section id="notes" className={`${section} scroll-mt-24`}>
+      <div className={`${container} text-center`}>
+        <h2 className="sr-only">From clients</h2>
+        <motion.figure {...reveal}>
+          <p aria-label={`${main.rating} out of 5 stars`} role="img" className="text-[22px] tracking-[0.2em] text-highlight">
+            ★★★★★
           </p>
-          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-text md:text-5xl">
-            From clients
-          </h2>
-          <p className="mt-4 max-w-xl text-lg text-text-muted">
-            Real feedback from Upwork and direct client work. Top Rated Plus · 5.0 average on
-            Upwork.
-          </p>
-        </motion.div>
+          <blockquote className="font-display mt-4 text-[clamp(56px,11vw,128px)] leading-[1] font-black tracking-[-0.045em] text-text">
+            “{main.quote}”
+          </blockquote>
+          <figcaption className="mt-5 text-[15px] text-text-muted">
+            <span className="block font-semibold text-text">{main.role}</span>
+            {main.context}
+          </figcaption>
+        </motion.figure>
 
-        <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-          {testimonials.map((item, index) => (
-            <motion.blockquote
-              key={item.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewportOnce}
-              transition={{ duration: 0.7, delay: index * 0.08, ease: easeOut }}
-              className="border-t border-border pt-8"
-            >
-              {item.rating ? (
-                <p className="text-sm font-semibold tracking-[0.14em] text-highlight-strong uppercase">
-                  {item.rating}★ Upwork
-                </p>
-              ) : null}
-
+        <div className="mx-auto mt-14 grid max-w-[800px] gap-4 sm:grid-cols-2">
+          {rest.map((item) => (
+            <motion.figure key={item.id} {...reveal} className="rounded-[28px] bg-surface-muted p-7">
               {item.quote ? (
-                <p className="font-display mt-4 text-2xl leading-snug font-semibold tracking-tight text-text break-words md:text-[1.45rem]">
-                  “{item.quote}”
-                </p>
+                <blockquote className="font-display text-[21px] leading-[1.25] font-extrabold text-text">“{item.quote}”</blockquote>
               ) : (
-                <p className="font-display mt-4 text-2xl leading-snug font-semibold tracking-tight text-text md:text-[1.45rem]">
-                  Five-star feedback after a year-long MVP redesign.
+                <p className="font-display text-[21px] leading-[1.25] font-extrabold text-text">
+                  {item.rating} ★ on Upwork
                 </p>
               )}
-
-              <footer className="mt-6 text-sm text-text-muted">
-                <span className="font-semibold text-text">{item.role}</span>
-                <span className="mx-2 text-border-strong">·</span>
-                <span>{item.context}</span>
-              </footer>
-            </motion.blockquote>
+              <figcaption className="mt-3 text-sm text-text-muted">
+                <span className="block font-semibold text-text">{item.role}</span>
+                {item.context}
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
       </div>

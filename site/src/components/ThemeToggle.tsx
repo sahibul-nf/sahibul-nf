@@ -44,7 +44,7 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={`Theme: ${labels[theme]}. Switch to ${labels[next]}.`}
       title={`Theme: ${labels[theme]}`}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-border-strong hover:text-text"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-border-strong hover:text-text"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {theme === 'light' ? (

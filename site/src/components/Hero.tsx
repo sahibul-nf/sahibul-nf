@@ -1,134 +1,92 @@
 import { motion } from 'framer-motion'
-import { profile, projects } from '../data/profile'
-import { demoActionLabel } from '../lib/demo'
-import { childFadeUp, staggerChildren } from '../lib/motion'
-import type { DemoSession } from './DemoModal'
+import { CopyEmail } from './CopyEmail'
+import { profile } from '../data/profile'
+import { childFadeUp, spring, staggerChildren } from '../lib/motion'
+import { container, lead, pillSoft, pillSolid } from '../lib/ui'
+import { Phone } from './Device'
 import { TopRatedPlusIcon } from './TopRatedPlusIcon'
 
-const flagship = projects.find((project) => project.id === 'musopen')!
+const fan = [
+  { src: 'cardx-home', alt: 'Cardx home with portfolio value', width: 512, height: 1110, className: 'hidden w-[190px] translate-y-20 -rotate-6 lg:block' },
+  { src: 'ggg-summary', alt: 'GGG Delivery gig summary with a route map', width: 560, height: 1106, className: '-mr-[7vw] w-[36vw] max-w-[230px] translate-y-10 -rotate-6 sm:-mr-4' },
+  { src: 'musopen-home', alt: 'Practice by Musopen home: weekly practice chart and streak', width: 524, height: 1139, className: 'z-10 w-[52vw] max-w-[280px]' },
+  { src: 'musopen-timer', alt: 'Practice by Musopen timer with metronome', width: 524, height: 1139, className: '-ml-[7vw] w-[36vw] max-w-[230px] translate-y-10 rotate-6 sm:-ml-4' },
+  { src: 'ggg-gig', alt: 'GGG Delivery stop list', width: 560, height: 1106, className: 'hidden w-[190px] translate-y-20 rotate-6 lg:block' },
+]
 
-export function Hero({ onOpenDemo }: { onOpenDemo: (session: DemoSession) => void }) {
+export function Hero() {
   return (
-    <section id="top" className="relative overflow-x-clip pt-28 pb-6 md:pt-40 md:pb-10">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(70%_100%_at_15%_0%,color-mix(in_oklab,var(--color-accent)_14%,transparent),transparent_70%)]"
-      />
-
-      <motion.div
-        className="relative mx-auto max-w-6xl px-5 md:px-8"
-        variants={staggerChildren}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.p variants={childFadeUp} className="text-sm font-semibold text-accent-text">
-          {profile.name} · {profile.location}
+    <section id="top" className="relative overflow-x-clip pt-24 md:pt-28">
+      <motion.div className={`${container} text-center`} variants={staggerChildren} initial="hidden" animate="show">
+        <motion.p variants={childFadeUp} className="text-balance text-sm font-medium text-text-muted">
+          <span aria-hidden className="relative mr-2 inline-flex h-2 w-2">
+            <span className="absolute inset-0 rounded-full bg-[#28c840] opacity-60 motion-safe:animate-ping" />
+            <span className="relative h-2 w-2 rounded-full bg-[#28c840]" />
+          </span>
+          {profile.availability} · {profile.location}
         </motion.p>
-
         <motion.h1
           variants={childFadeUp}
-          className="font-display mt-4 max-w-[17ch] text-balance text-[clamp(2.5rem,7vw,5rem)] leading-[1] font-extrabold tracking-[-0.035em] text-text"
+          className="font-display mx-auto mt-4 max-w-[11ch] text-balance text-[clamp(52px,8vw,104px)] leading-[0.96] lg:max-w-none font-black tracking-[-0.045em] text-text"
         >
-          Flutter mobile apps for iOS and Android
+          Flutter apps, shipped.
         </motion.h1>
-
-        <motion.p
-          variants={childFadeUp}
-          className="mt-6 max-w-2xl text-xl leading-snug text-text-soft md:text-2xl"
-        >
-          Built new, finished when stalled, and shipped to the App Store and Play Store. Written-first
-          and async, no calls needed.
+        <motion.p variants={childFadeUp} className={`${lead} !mt-4`}>
+          I build mobile apps for iOS and Android, new or stalled, all the way to the App Store and
+          Play Store.
         </motion.p>
-
-        <motion.div variants={childFadeUp} className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#work"
-            className="inline-flex h-12 items-center rounded-full bg-accent-text px-6 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
-          >
-            View selected work
-          </a>
-          <a
-            href={profile.links.email}
-            className="inline-flex h-12 items-center rounded-full border border-border-strong px-6 text-sm font-semibold text-text transition-colors hover:border-text"
-          >
+        <motion.div variants={childFadeUp} className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <a href={profile.links.email} className={`${pillSolid} max-sm:!px-5`}>
             Email me
           </a>
+          <a href="#work" className={`${pillSoft} group gap-2 max-sm:!px-5`}>
+            See the work
+            <span aria-hidden className="motion-safe:transition-[translate] motion-safe:duration-200 group-hover:translate-y-0.5">↓</span>
+          </a>
+          <CopyEmail />
         </motion.div>
-
-        <motion.ul
-          variants={childFadeUp}
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-text-muted"
-        >
-          <li>
-            <a
-              href={profile.links.upwork}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-text hover:underline"
-            >
-              <TopRatedPlusIcon size={16} className="h-4 w-4" />
-              Top Rated Plus on Upwork
-            </a>
-          </li>
-          <li>5.0 ★ · 100% Job Success</li>
-          <li>{profile.availability}</li>
-        </motion.ul>
-
-        {/* Flagship product */}
-        <motion.figure variants={childFadeUp} className="mt-14 md:mt-20">
-          <button
-            type="button"
-            onClick={() =>
-              onOpenDemo({ id: flagship.id, title: flagship.title, clips: flagship.demos })
-            }
-            aria-label={`${flagship.title}, ${demoActionLabel(flagship.demos)}`}
-            className="group block w-full overflow-hidden rounded-[20px] border border-border bg-white md:rounded-[32px]"
+        <motion.p variants={childFadeUp} className="mt-2 text-sm text-text-muted">
+          <a
+            href={profile.links.upwork}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 font-medium hover:text-text"
           >
-            <img
-              src={flagship.image}
-              alt="Musopen Practice screens: practice level, weekly stats, session timer and community feed"
-              width={679}
-              height={345}
-              className="mx-auto block w-full max-w-4xl py-3 transition-transform duration-700 ease-out group-hover:scale-[1.02] md:py-8"
-            />
-          </button>
-          <figcaption className="mt-5 grid gap-4 md:grid-cols-12 md:gap-10">
-            <div className="md:col-span-4">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-text">
-                {flagship.title}
-              </h2>
-              <p className="mt-1 text-sm text-text-muted">{flagship.year}</p>
-            </div>
-            <div className="md:col-span-8">
-              <p className="max-w-[62ch] text-base leading-relaxed text-text-muted">
-                {flagship.blurb}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
-                <a href="#case-musopen" className="text-accent-text hover:underline">
-                  Case study →
-                </a>
-                <a
-                  href={flagship.live!}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-text-muted hover:text-text"
-                >
-                  Play Store
-                </a>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenDemo({ id: flagship.id, title: flagship.title, clips: flagship.demos })
-                  }
-                  className="text-text-muted hover:text-text"
-                >
-                  {demoActionLabel(flagship.demos)}
-                </button>
-              </div>
-            </div>
-          </figcaption>
-        </motion.figure>
+            <TopRatedPlusIcon size={16} className="h-4 w-4" />
+            Top Rated Plus on Upwork · 5.0 ★
+          </a>
+        </motion.p>
       </motion.div>
+
+      {/* The phones run off the bottom edge on purpose. */}
+      <div className="mt-4 flex h-[clamp(330px,88vw,500px)] items-start justify-center overflow-hidden pt-4 md:mt-4">
+        {fan.map((shot, index) => (
+          <motion.div
+            key={shot.src}
+            className="contents"
+            initial="hidden"
+            animate="show"
+          >
+            <motion.span
+              variants={{
+                hidden: { opacity: 0, translate: '0px 120px' },
+                show: { opacity: 1, translate: '0px 0px', transition: { ...spring, delay: 0.15 + Math.abs(index - 2) * 0.09 } },
+              }}
+              className={shot.className}
+            >
+              <span className="block motion-safe:transition-[translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-3 motion-safe:hover:scale-[1.03]">
+                <Phone
+                  src={`/images/screens/${shot.src}.webp`}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  priority
+                />
+              </span>
+            </motion.span>
+          </motion.div>
+        ))}
+      </div>
     </section>
   )
 }

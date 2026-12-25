@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile } from '../data/profile'
-import { useMagnetic } from '../hooks/useMagnetic'
-import { easeOut, viewportOnce } from '../lib/motion'
+import { reveal } from '../lib/motion'
+import { container, h2, lead, pillSoft, pillSolid, section } from '../lib/ui'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -12,12 +12,12 @@ const WALKTHROUGH_PREFILL =
 export function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
-  const buttonRef = useMagnetic<HTMLButtonElement>(0.2)
 
   useEffect(() => {
     const applyHash = () => {
       if (window.location.hash === '#walkthrough') {
         setMessage(WALKTHROUGH_PREFILL)
+        document.querySelector<HTMLTextAreaElement>('textarea[name=message]')?.setCustomValidity('')
       }
     }
     applyHash()
@@ -28,6 +28,13 @@ export function Contact() {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
+    // `required` accepts blanks made only of spaces
+    const blank = [...form.querySelectorAll<HTMLInputElement>('[required]')].find((el) => !el.value.trim())
+    if (blank) {
+      blank.setCustomValidity('Please fill out this field.')
+      blank.reportValidity()
+      return
+    }
     const data = new FormData(form)
     const body = new URLSearchParams()
     data.forEach((value, key) => {
@@ -50,65 +57,34 @@ export function Contact() {
     }
   }
 
+  const [copied, setCopied] = useState(false)
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = profile.links.email
+    }
+  }
+
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
-      <div id="walkthrough" className="h-0 scroll-mt-24" />
-      <div className="absolute inset-0 bg-surface-muted" />
+    <section id="contact" className={`${section} relative scroll-mt-24 bg-surface-muted`}>
+      <div id="walkthrough" className="h-0 scroll-mt-28" />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12 md:px-8">
-        <motion.div
-          className="md:col-span-5"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.7, ease: easeOut }}
-        >
-          <p className="text-sm font-semibold tracking-[0.18em] text-accent-text uppercase">
-            Contact
+      <div className={`${container} !max-w-[760px]`}>
+        <motion.div className="text-center" {...reveal}>
+          <h2 className={h2}>Let’s build yours.</h2>
+          <p className={lead}>
+            {profile.availability}. {profile.responseTime}.
           </p>
-          <h2 className="font-display mt-3 text-4xl font-bold tracking-tight text-text md:text-5xl">
-            Let’s build the next release
-          </h2>
-          <p className="mt-4 text-lg text-text-muted">
-            {profile.availability}. Tell me about the product, the stack, and the timeline.
-          </p>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-text-muted">
-            Typical scope: Flutter feature work through full app + API — new products, takeovers,
-            refactors, widgets, and backend integrations.
-          </p>
-          <p className="mt-3 text-sm font-semibold text-accent-text">{profile.responseTime}</p>
-
-          <div className="mt-8 space-y-3 text-sm">
-            <a
-              href={profile.links.email}
-              className="block font-semibold text-text transition-colors hover:text-accent-text"
-            >
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href={profile.links.email} className={`${pillSolid} max-w-full !whitespace-normal break-all`}>
               {profile.email}
             </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="block text-text-muted transition-colors hover:text-text"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={profile.links.upwork}
-              target="_blank"
-              rel="noreferrer"
-              className="block text-text-muted transition-colors hover:text-text"
-            >
-              Upwork
-            </a>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="block text-text-muted transition-colors hover:text-text"
-            >
-              GitHub
-            </a>
+            <button type="button" onClick={copyEmail} className={pillSoft}>
+              <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+            </button>
           </div>
         </motion.div>
 
@@ -118,11 +94,8 @@ export function Contact() {
           data-netlify="true"
           netlify-honeypot="bot-field"
           onSubmit={onSubmit}
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.7, delay: 0.08, ease: easeOut }}
-          className="md:col-span-7"
+          {...reveal}
+          className="mt-10 rounded-[32px] bg-surface p-6 md:p-9"
         >
           <input type="hidden" name="form-name" value="contact" />
           <p className="hidden">
@@ -137,8 +110,10 @@ export function Contact() {
               <input
                 required
                 name="name"
+                onInput={(event) => event.currentTarget.setCustomValidity('')}
                 type="text"
-                className="w-full border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
+                autoComplete="name"
+                className="w-full rounded-2xl border border-transparent bg-surface-muted px-4 py-3 text-text placeholder:text-text-muted transition-[border-color] duration-200 focus:border-text"
                 placeholder="Your name"
               />
             </label>
@@ -148,7 +123,8 @@ export function Contact() {
                 required
                 name="email"
                 type="email"
-                className="w-full border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
+                autoComplete="email"
+                className="w-full rounded-2xl border border-transparent bg-surface-muted px-4 py-3 text-text placeholder:text-text-muted transition-[border-color] duration-200 focus:border-text"
                 placeholder="you@company.com"
               />
             </label>
@@ -161,27 +137,25 @@ export function Contact() {
               name="message"
               rows={5}
               value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              className="w-full resize-y border-b border-border bg-transparent px-0 py-3 text-text placeholder:text-text-muted outline-none transition-[border-color] duration-300 focus:border-accent"
+              onChange={(event) => {
+                event.target.setCustomValidity('')
+                setMessage(event.target.value)
+              }}
+              className="w-full resize-y rounded-2xl border border-transparent bg-surface-muted px-4 py-3 text-text placeholder:text-text-muted transition-[border-color] duration-200 focus:border-text"
               placeholder="What are we building?"
             />
           </label>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <motion.button
-              ref={buttonRef}
               type="submit"
               disabled={status === 'sending'}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="rounded-full bg-surface-inverse px-7 py-3 text-sm font-semibold text-text-inverse hover:opacity-85 disabled:opacity-60"
-              style={{
-                transition: 'transform 180ms ease, background-color 300ms ease, opacity 300ms ease',
-              }}
+              className={`${pillSolid} w-full disabled:opacity-60 sm:w-auto`}
             >
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </motion.button>
 
+            <div role="status">
             <AnimatePresence mode="wait">
               {status === 'success' ? (
                 <motion.p
@@ -206,6 +180,7 @@ export function Contact() {
                 </motion.p>
               ) : null}
             </AnimatePresence>
+            </div>
           </div>
         </motion.form>
       </div>

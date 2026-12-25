@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { getResumeContent, type ResumeVariant } from '../data/resume'
-import { easeOut } from '../lib/motion'
+import { useDialog } from '../hooks/useDialog'
+import { spring } from '../lib/motion'
 import { ResumeDocument } from './ResumeDocument'
 
 const variantMeta = {
@@ -27,6 +28,9 @@ export function ResumeModal({
   const [variant, setVariant] = useState<ResumeVariant>('compact')
   const [isPrinting, setIsPrinting] = useState(false)
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialog(dialogRef, isOpen, onClose)
+
   const handlePrint = () => {
     setIsPrinting(true)
     document.body.dataset.resumePrint = variant
@@ -48,22 +52,26 @@ export function ResumeModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-ink/80 backdrop-blur-md"
+            className="absolute inset-0 bg-black/80 backdrop-blur-md"
           />
 
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-title"
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 20 }}
-            transition={{ duration: 0.3, ease: easeOut }}
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-canvas shadow-2xl shadow-black/40"
+            transition={spring}
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-canvas shadow-2xl shadow-black/40 outline-none"
           >
-            <div className="resume-modal-header border-b border-border bg-canvas/90 px-5 py-4 backdrop-blur-sm sm:px-8">
+            <div className="resume-modal-header rounded-t-2xl border-b border-border bg-canvas/90 px-5 py-4 backdrop-blur-sm sm:px-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="h-3 w-3 rounded-full bg-accent animate-pulse" />
+                <div className="pr-12 lg:pr-0">
                   <div>
-                    <h3 className="font-display text-lg font-bold text-text sm:text-xl">
+                    <h3 id="resume-title" className="font-display text-lg font-bold text-text sm:text-xl">
                       Resume / Curriculum Vitae
                     </h3>
                     <p className="mt-0.5 text-xs text-text-muted">{variantMeta[variant].hint}</p>
@@ -83,7 +91,7 @@ export function ResumeModal({
                         role="tab"
                         aria-selected={variant === key}
                         onClick={() => setVariant(key)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
+                        className={`rounded-full min-h-9 px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                           variant === key
                             ? 'bg-surface-inverse text-text-inverse'
                             : 'text-text-muted hover:text-text'
@@ -98,7 +106,7 @@ export function ResumeModal({
                     type="button"
                     onClick={handlePrint}
                     disabled={isPrinting}
-                    className="inline-flex items-center gap-2 rounded-full bg-accent-text px-4 py-2 text-xs font-semibold text-canvas shadow-sm transition-all hover:opacity-90 hover:shadow sm:text-sm"
+                    className="inline-flex items-center gap-2 rounded-full h-11 bg-accent-text px-4 text-xs font-semibold text-canvas shadow-sm transition-all hover:opacity-90 hover:shadow sm:text-sm"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -122,7 +130,7 @@ export function ResumeModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close modal"
-                    className="rounded-full p-2 text-text-muted transition-colors hover:bg-surface-muted hover:text-text"
+                    className="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface-muted hover:text-text lg:static"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +151,12 @@ export function ResumeModal({
               </div>
             </div>
 
-            <div className="overflow-y-auto p-5 sm:p-8 md:p-12">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Resume preview"
+              className="overflow-y-auto rounded-b-2xl p-5 sm:p-8 md:p-12"
+            >
               <ResumeDocument data={content} variant={variant} />
             </div>
           </motion.div>

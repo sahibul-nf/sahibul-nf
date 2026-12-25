@@ -87,7 +87,7 @@ export const products: Record<string, Product> = {
       },
     ],
     stack: ['Flutter', 'Android', 'AI assistant', 'Offline-first'],
-    image: '/images/pukatflow/hero.png',
+    image: '/images/pukatflow/hero.jpg',
     imageAlt: 'PukatFlow landing page showing the AI assistant that records a solar fuel entry from a typed sentence',
     imageBg: '#0E1317',
     accent: '#F05B53',

@@ -56,9 +56,39 @@ const cardxScreens = [
 const musopenDemos = [
   {
     provider: 'image' as const,
-    id: 'play-store-screens',
-    title: 'Practice, home, timer, and feed',
-    src: '/images/musopen/play-store-screens.png',
+    id: 'screen-home',
+    title: 'Home and practice streak',
+    src: '/images/screens/musopen-home.webp',
+  },
+  {
+    provider: 'image' as const,
+    id: 'screen-timer',
+    title: 'Timer and metronome',
+    src: '/images/screens/musopen-timer.webp',
+  },
+  {
+    provider: 'image' as const,
+    id: 'screen-library',
+    title: 'Music library',
+    src: '/images/screens/musopen-library.webp',
+  },
+  {
+    provider: 'image' as const,
+    id: 'screen-piece',
+    title: 'Piece details',
+    src: '/images/screens/musopen-piece.webp',
+  },
+  {
+    provider: 'image' as const,
+    id: 'screen-goals',
+    title: 'Goals',
+    src: '/images/screens/musopen-goals.webp',
+  },
+  {
+    provider: 'image' as const,
+    id: 'screen-history',
+    title: 'Practice history',
+    src: '/images/screens/musopen-history.webp',
   },
   {
     provider: 'loom' as const,
@@ -96,7 +126,7 @@ export const projects = [
     blurb:
       'Visual workflow studio in the browser for technical teams — design DAG pipelines, run HTTP and JS steps in a Deno sandbox, and collaborate live. Flutter Web, Supabase Realtime, AWS.',
     tags: ['Flutter', 'GetX', 'Deno', 'Supabase', 'AWS'],
-    image: 'https://cdn.loom.com/sessions/thumbnails/54d47d1db328497a80e4727cff8859cc-9c0bf666ef43f9ef.gif',
+    image: '/images/canvas-workflow.jpg',
     href: '#case-bonkbytes-canvas',
     live: null,
     demos: [
@@ -147,7 +177,7 @@ export const projects = [
     blurb:
       'Flutter content platform for the Muslim community (daily.dev-style discovery): curated articles, video, and audio, plus discussions, upvotes, and personalized reading journeys.',
     tags: ['Flutter', 'Muslim Community', 'Content Platform'],
-    image: '/images/nourdaily-og.jpg',
+    image: '/images/nourdaily/app.jpg',
     href: '/nourdaily/',
     live: 'https://nourdaily.com',
     demos: [{ provider: 'youtube', id: 'pNEG1AQ4XPc', title: 'App demo' }],
@@ -163,7 +193,7 @@ export const projects = [
     blurb:
       'Flutter quotes app with a Supabase backend — browse, save, and share quotes.',
     tags: ['Flutter', 'Supabase'],
-    image: 'https://cdn.loom.com/sessions/thumbnails/ee61baa6312b4aec9d7b0fa552ab7015-00001.gif',
+    image: '/images/quot.jpg',
     href: 'https://github.com/sahibul-nf/quotes_app',
     live: 'https://quot.codemagic.app/',
     demos: [{ provider: 'loom', id: 'ee61baa6312b4aec9d7b0fa552ab7015', title: 'App preview' }],
@@ -179,7 +209,7 @@ export const projects = [
     blurb:
       'Android pilot ledger for Toke Boat operators: trip + vessel tracking, cash book, AI-assisted entries, and profit-sharing notes ready for WhatsApp.',
     tags: ['Android', 'AI Assistant', 'Ledger', 'Personal'],
-    image: '/images/pukatflow.svg',
+    image: '/images/pukatflow/hero.jpg',
     href: '/pukatflow/',
     live: 'https://pukatflow.netlify.app',
     demos: [],
@@ -205,6 +235,26 @@ export const projects = [
     stars: null,
   },
 ] as const
+
+/** Public App Store screens of the GoGetGig courier app. */
+export const gggDelivery = {
+  id: 'ggg-delivery',
+  title: 'GGG Delivery',
+  demos: (
+    [
+      ['available', 'Available gigs'],
+      ['summary', 'Gig summary'],
+      ['mine', 'My gigs'],
+      ['gig', 'Stops'],
+      ['proof', 'Proof of delivery'],
+    ] as const
+  ).map(([name, title]) => ({
+    provider: 'image' as const,
+    id: `ggg-${name}`,
+    title,
+    src: `/images/screens/ggg-${name}.webp`,
+  })),
+}
 
 export const experience = [
   {

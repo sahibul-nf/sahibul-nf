@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { About } from './components/About'
-import { CaseStudies } from './components/CaseStudies'
 import { Contact } from './components/Contact'
 import { DemoModal, type DemoSession } from './components/DemoModal'
 import { Experience } from './components/Experience'
@@ -9,15 +8,17 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Notes } from './components/Notes'
+import { Statement } from './components/Statement'
 import { ResumeModal } from './components/ResumeModal'
 import { SeoJsonLd } from './components/SeoJsonLd'
 import { Work } from './components/Work'
-import { caseStudies, projects } from './data/profile'
+import { caseStudies, gggDelivery, projects } from './data/profile'
 
 function demoSessionFromHash(hash: string): DemoSession | null {
   const match = hash.match(/^#demo-(.+)$/)
   if (!match) return null
   const id = match[1]
+  if (id === gggDelivery.id) return { id, title: gggDelivery.title, clips: gggDelivery.demos }
   const project = projects.find((item) => item.id === id && item.demos.length > 0)
   if (project) return { id: project.id, title: project.title, clips: project.demos }
   const study = caseStudies.find((item) => item.id === id && item.demos.length > 0)
@@ -31,26 +32,20 @@ export default function App() {
 
   useEffect(() => {
     const handleHash = () => {
-      if (window.location.hash === '#resume') {
-        setIsResumeOpen(true)
-      }
-      const fromHash = demoSessionFromHash(window.location.hash)
-      if (fromHash) setDemo(fromHash)
+      // also closes a modal when Back leaves its hash
+      setIsResumeOpen(window.location.hash === '#resume')
+      setDemo(demoSessionFromHash(window.location.hash))
     }
 
     handleHash()
     window.addEventListener('hashchange', handleHash)
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsResumeOpen(false)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
+    // Content renders after the browser's own anchor jump, so repeat it once.
+    const anchor = window.location.hash.slice(1)
+    if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' })
 
     return () => {
       window.removeEventListener('hashchange', handleHash)
-      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [])
 
@@ -83,9 +78,9 @@ export default function App() {
       <div className="min-h-svh">
         <Nav onOpenResume={handleOpenResume} />
         <main>
-          <Hero onOpenDemo={handleOpenDemo} />
+          <Hero />
+          <Statement />
           <Work onOpenDemo={handleOpenDemo} />
-          <CaseStudies onOpenDemo={handleOpenDemo} />
           <Notes />
           <Experience />
           <About onOpenResume={handleOpenResume} />
