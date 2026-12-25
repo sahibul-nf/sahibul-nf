@@ -170,9 +170,6 @@
   --product-pukatflow-accent: #F05B53;
   --product-pukatflow-accent-strong: #B93B33;
   --product-pukatflow-surface: #FFF0EE;
-  --product-bonkbytes-accent: #4A6FA5;
-  --product-bonkbytes-accent-strong: #2F4C77;
-  --product-bonkbytes-surface: #EEF2F9;
 }
 
 [data-theme="light"] {
@@ -250,5 +247,74 @@
     --color-success: #5FCBA6;
     --color-danger: #F08A92;
     --color-focus: #46D3E3;
+  }
+}
+
+:root {
+  --font-display: ui-rounded, 'SF Pro Rounded', 'Nunito Variable', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root,
+[data-theme="light"] {
+  --color-canvas: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F4F4;
+  --color-surface-warm: #EDEDED;
+  --color-surface-inverse: #0A0A0A;
+  --color-text: #0A0A0A;
+  --color-text-soft: #2B2B2B;
+  --color-text-muted: #636363;
+  --color-text-inverse: #FFFFFF;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.18);
+  --color-accent: #0A0A0A;
+  --color-accent-hover: #2B2B2B;
+  --color-accent-text: #0A0A0A;
+  --color-accent-soft: #F4F4F4;
+  --color-accent-contrast: #FFFFFF;
+  --color-focus: #0A66FF;
+}
+
+[data-theme="dark"],
+.theme-dark {
+  --color-canvas: #0A0A0A;
+  --color-surface: #161616;
+  --color-surface-muted: #141414;
+  --color-surface-warm: #1F1F1F;
+  --color-surface-inverse: #F5F5F5;
+  --color-text: #F5F5F5;
+  --color-text-soft: #D6D6D6;
+  --color-text-muted: #A0A0A0;
+  --color-text-inverse: #0A0A0A;
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-accent: #F5F5F5;
+  --color-accent-hover: #D6D6D6;
+  --color-accent-text: #F5F5F5;
+  --color-accent-soft: #1F1F1F;
+  --color-accent-contrast: #0A0A0A;
+  --color-focus: #6EA8FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --color-canvas: #0A0A0A;
+    --color-surface: #161616;
+    --color-surface-muted: #141414;
+    --color-surface-warm: #1F1F1F;
+    --color-surface-inverse: #F5F5F5;
+    --color-text: #F5F5F5;
+    --color-text-soft: #D6D6D6;
+    --color-text-muted: #A0A0A0;
+    --color-text-inverse: #0A0A0A;
+    --color-border: rgba(255, 255, 255, 0.10);
+    --color-border-strong: rgba(255, 255, 255, 0.22);
+    --color-accent: #F5F5F5;
+    --color-accent-hover: #D6D6D6;
+    --color-accent-text: #F5F5F5;
+    --color-accent-soft: #1F1F1F;
+    --color-accent-contrast: #0A0A0A;
+    --color-focus: #6EA8FF;
   }
 }

@@ -7,7 +7,7 @@ Flutter side of the [sahibul.dev design system](../../design/DESIGN.md). Same to
 | File | What it gives you |
 | --- | --- |
 | `BrandColors`, `BrandSemantic`, `BrandSpacing`, `BrandRadius`, `BrandType` | Raw tokens and the light / dark `ColorScheme` |
-| `BrandAccents`, `ThemeData.withAccent()` | Per-product accents: `core`, `nourdaily`, `hiquran`, `pukatflow`, `bonkbytes` |
+| `BrandAccents`, `ThemeData.withAccent()` | Per-product accents: `core`, `nourdaily`, `hiquran`, `pukatflow` |
 | `BrandTheme.build()` | `ThemeData` with Material 3, text theme, card and filled button styles |
 | `BrandButton` | Pill button: primary, secondary, ghost; medium / small; icon; loading |
 | `BrandCard` | Flat bordered card: surface, muted, ink tones; tappable; accent border |

@@ -1,6 +1,6 @@
 # Design system — Sahibul NF
 
-One family, distinct accents. Shared tokens for the portfolio and every product (Nourdaily, hiQuran, PukatFlow, BonkBytes).
+One family, distinct accents. Shared tokens for the portfolio and every product (Nourdaily, hiQuran, PukatFlow).
 
 | File | What it is |
 | --- | --- |
@@ -32,7 +32,7 @@ Typography utilities come from the same file: `text-display`, `text-h1`, `text-h
 
 Dark theme is opt-in: add `data-theme="dark"` (or `data-theme="auto"` to follow the OS) to `<html>`.
 
-Product accents are CSS variables: `--product-nourdaily-accent`, `--product-hiquran-accent`, `--product-pukatflow-accent`, `--product-bonkbytes-accent`, each with `-accent-strong` and `-surface`.
+Product accents are CSS variables: `--product-nourdaily-accent`, `--product-hiquran-accent`, `--product-pukatflow-accent`, each with `-accent-strong` and `-surface`.
 
 ## Flutter usage
 
@@ -55,7 +55,7 @@ MaterialApp(
 )
 ```
 
-`BrandAccents` carries `core`, `nourdaily`, `hiquran`, `pukatflow` and `bonkbytes` straight from `tokens.json`. The package lives in `flutter/sahibul_ui`; run its checks with `fvm flutter analyze` and `fvm flutter test` from that folder.
+`BrandAccents` carries `core`, `nourdaily`, `hiquran` and `pukatflow` straight from `tokens.json`. The package lives in `flutter/sahibul_ui`; run its checks with `fvm flutter analyze` and `fvm flutter test` from that folder.
 
 ## Lint the contract
 

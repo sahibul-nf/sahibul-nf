@@ -1,7 +1,7 @@
 ---
 version: "alpha"
 name: Sahibul NF Brand Design System
-description: One design family for every product Sahibul ships — the portfolio and client work at sahibul.dev, plus Nourdaily, hiQuran, PukatFlow and BonkBytes. Shared tokens, type, spacing and craft rules; a distinct accent per product.
+description: One design family for every product Sahibul ships — the portfolio and client work at sahibul.dev, plus Nourdaily, hiQuran, and PukatFlow. Shared tokens, type, spacing and craft rules; a distinct accent per product.
 
 colors:
   primary: "#1496A8"
@@ -67,8 +67,6 @@ colors:
   hiquran-surface: "#EEF7F2"
   pukatflow-accent: "#F05B53"
   pukatflow-surface: "#FFF0EE"
-  bonkbytes-accent: "#4A6FA5"
-  bonkbytes-surface: "#EEF2F9"
 
   go-cyan: "#00ADD8"
   pink-400: "#FF69B4"
@@ -250,7 +248,7 @@ The portfolio at `sahibul.dev` is the origin. It pairs a cool, airy canvas (`foa
 **Key characteristics:**
 - Cool light canvas with deep ink text; warmth (sand, amber) used sparingly as a highlight, never as a background flood.
 - Two typefaces with strict jobs: Syne for display and section headings only, Figtree for every other word.
-- One accent per screen. Cyan for the portfolio, green for Nourdaily, coral for PukatFlow, emerald for hiQuran, steel blue for BonkBytes.
+- One accent per screen. Cyan for the portfolio, green for Nourdaily, coral for PukatFlow, emerald for hiQuran.
 - Real product imagery and live Apps first; decoration second.
 - Generous whitespace, quiet borders (`border`), soft shadows used only to lift interactive surfaces.
 - Written-first voice: plain sentences, concrete numbers (10K+ downloads, App Store and Play Store), no hype words.
@@ -275,7 +273,7 @@ Components consume semantic names, not palette names: `canvas`, `surface`, `surf
 
 ### Dark theme
 
-Defined now in `tokens.json` (`semantic.dark`) and generated for both web and Flutter. On the web it activates only when `data-theme="dark"` (or `class="theme-dark"`) is set, or `data-theme="auto"` respects the OS preference. The portfolio stays light until Sahibul chooses to roll dark mode out. New components should be built with semantic tokens so they work in both.
+Defined now in `tokens.json` (`semantic.dark`) and generated for both web and Flutter. On the web it activates only when `data-theme="dark"` (or `class="theme-dark"`) is set, or `data-theme="auto"` respects the OS preference. The portfolio and product pages ship it (theme toggle: System, Light, Dark). New components should be built with semantic tokens so they work in both.
 
 ### Per-product accents
 
@@ -284,7 +282,6 @@ Each product overrides only its accent, accent-strong and tinted surface. Type, 
 - **Nourdaily (`{colors.nourdaily-accent}`)**: calm green on `{colors.nourdaily-surface}`, with a dark reading UI. Feels gentle and daily, never clinical.
 - **hiQuran (`{colors.hiquran-accent}`)**: quiet emerald on `{colors.hiquran-surface}`. Reverent, low stimulation, no bright accent on reading surfaces.
 - **PukatFlow (`{colors.pukatflow-accent}`)**: coral on `{colors.pukatflow-surface}` with a dark charcoal hero, taken from PukatFlow's own `DESIGN.md`. It has the strongest personality of the family, which suits a field tool.
-- **BonkBytes (`{colors.bonkbytes-accent}`)**: steel blue on `{colors.bonkbytes-surface}`. Tooling and precision.
 
 ### Third-party marks
 
@@ -407,8 +404,16 @@ Product screenshots keep their own aspect ratio, use `object-contain` on a neutr
 
 ## Known Gaps
 
-- The portfolio currently renders light only. Dark tokens exist and are generated; components still use legacy light-only utility classes in many places, so the dark rollout is a separate pass.
+- Dark mode is live. The demo modal and product CTA panel are intentionally dark in both themes.
 - Spacing and radius tokens for the web are generated but only partially adopted in existing components; new components must use them.
 - Flutter output is a `ThemeData` file (`design/dist/flutter/brand_tokens.dart`), not yet a published package. The plan is a local `sahibul_ui` package once 6–8 components are proven in a real app.
 - Fonts are loaded from Google Fonts on the web and must be bundled (Syne, Figtree) for offline Flutter builds.
 - The three reference sites were compared from their public HTML and CSS only, not a full visual audit.
+
+## Portfolio website (sahibul.dev)
+
+The website overrides the shared brand through `web` in `tokens.json`. Flutter output is not affected.
+
+- Neutral canvas (white / near black), black pill buttons. Color comes from the products, not the chrome.
+- Display type: system rounded (SF Pro Rounded), self-hosted Nunito elsewhere. Body: system font.
+- One product per block, shown large in device frames. Few words; details stay collapsed.

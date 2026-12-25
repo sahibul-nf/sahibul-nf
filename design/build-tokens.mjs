@@ -114,6 +114,17 @@ css.push(darkVars('    ').replace(/^ {4}/gm, '    '))
 css.push('  }\n}')
 css.push('')
 
+// Portfolio-only overrides (tokens.web). Same selectors as above, so they win by order.
+if (tokens.web) {
+  const vars = (map, indent = '  ') =>
+    Object.entries(map).map(([name, value]) => `${indent}--color-${name}: ${value};`).join('\n')
+  const { font, light, dark } = tokens.web
+  css.push(`:root {\n  --font-display: ${font.display};\n  --font-body: ${font.body};\n}\n`)
+  css.push(`:root,\n[data-theme="light"] {\n${vars(light)}\n}\n`)
+  css.push(`[data-theme="dark"],\n.theme-dark {\n${vars(dark)}\n}\n`)
+  css.push(`@media (prefers-color-scheme: dark) {\n  html[data-theme="auto"] {\n${vars(dark, '    ')}\n  }\n}\n`)
+}
+
 mkdirSync(resolve(repo, 'site/src/styles'), { recursive: true })
 writeFileSync(resolve(repo, 'site/src/styles/tokens.css'), css.join('\n'), 'utf8')
 

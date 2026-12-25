@@ -211,13 +211,6 @@ class BrandAccents {
     surface: Color(0xFFFFF0EE),
     onSurface: Color(0xFF1A1A1A),
   );
-  static const BrandAccent bonkbytes = BrandAccent(
-    name: 'bonkbytes',
-    accent: Color(0xFF4A6FA5),
-    strong: Color(0xFF2F4C77),
-    surface: Color(0xFFEEF2F9),
-    onSurface: Color(0xFF101B2C),
-  );
 }
 
 class BrandTheme {

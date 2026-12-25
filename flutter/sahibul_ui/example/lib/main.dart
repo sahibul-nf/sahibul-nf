@@ -19,7 +19,6 @@ class _SahibulUiGalleryState extends State<SahibulUiGallery> {
     BrandAccents.nourdaily,
     BrandAccents.hiquran,
     BrandAccents.pukatflow,
-    BrandAccents.bonkbytes,
   ];
 
   @override

@@ -48,7 +48,6 @@ void main() {
       expect(BrandAccents.nourdaily.accent, const Color(0xFF1FA85C));
       expect(BrandAccents.pukatflow.accent, const Color(0xFFF05B53));
       expect(BrandAccents.hiquran.accent, const Color(0xFF1F8A6B));
-      expect(BrandAccents.bonkbytes.accent, const Color(0xFF4A6FA5));
     });
   });
 
