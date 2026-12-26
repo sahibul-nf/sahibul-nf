@@ -219,6 +219,23 @@ export const projects = [
     stars: null,
   },
   {
+    id: 'otonom-agents-media',
+    title: 'Otonom Agents Media',
+    year: 'Personal',
+    blurb:
+      'Built to replace paid clipping tools for my own channels: a Python media engine and Next.js dashboard that turn long videos into short clips, with a review queue and MCP tools for AI agents.',
+    tags: ['Python', 'Next.js', 'MCP', 'AI Agents', 'Personal'],
+    image: '/videos/otonom-agents-media.jpg',
+    href: '/otonom-agents-media/',
+    // Set to the Netlify demo URL once it is deployed.
+    live: null,
+    demos: [],
+    featured: false,
+    caseStudyId: null,
+    walkthroughOnRequest: false,
+    stars: null,
+  },
+  {
     id: 'solo-dev-ai-kit',
     title: 'solo-dev-ai-kit',
     year: '2025– · Personal',
@@ -353,12 +370,13 @@ export const caseStudies = [
     client: 'BonkBytes',
     title: 'Node-based workflow canvas',
     period: '2024 — Present',
-    problem:
-      'Technical teams needed a browser-based studio to design DAG workflows, run cloud steps (webhook, cron, HTTP, sandboxed JS), and collaborate live.',
-    approach:
-      'Owned the Flutter Web product end to end: 18-policy canvas engine, 20+ node types including subflow, local and Deno cloud DAG execution, an isolated JS sandbox with SSRF guards, round-trip YAML workflow blueprints and DBML ERD sync, and Supabase Realtime presence. Five edge functions, Vault, and Postgres RLS.',
-    result:
-      'Production Flutter Web app on AWS S3/CloudFront — 102K+ LOC, 545 automated tests, and 38 PostgreSQL migrations.',
+    role: 'Full-Stack Flutter Developer',
+    outcome: 'A production studio I built and owned end to end.',
+    highlights: [
+      { label: 'Canvas', text: '18-policy engine with 20+ node types, including subflows.' },
+      { label: 'Execution', text: 'DAG workflows run locally or on Deno cloud, with an isolated JS sandbox.' },
+      { label: 'Quality', text: '545 automated tests and 38 database migrations.' },
+    ],
     stack: ['Flutter', 'GetX', 'Deno', 'Supabase', 'AWS'],
     liveUrl: null,
     demos: [
@@ -372,15 +390,33 @@ export const caseStudies = [
     client: 'Musopen',
     title: 'Musopen Practice companion app',
     period: 'May 2024 — Jul 2025',
-    problem:
-      'Classical musicians needed a practice companion with a timer that stays accurate when the phone locks, glanceable home-screen progress, and a way to log sessions, recordings, and goals.',
-    approach:
-      'Owned native home widgets (iOS WidgetKit / SwiftUI and Android Jetpack Glance), iOS Dynamic Island and Live Activities with lock-screen drift correction, and the Flutter practice engine: count-up/count-down timer, metronome, waveform recording, and S3 attachments. Added HTTP/2 clients (Cronet / Cupertino) and a Page Object Model integration-test suite.',
-    result:
-      'Live as Practice by Musopen on Google Play and the App Store. Home screen shows daily time and 7-day goal rings; sessions keep time across lock-screen sleep.',
+    role: 'Flutter Developer',
+    outcome: 'A practice timer that stays accurate when the phone is locked.',
+    highlights: [
+      { label: 'Lock screen', text: 'Dynamic Island and Live Activities.' },
+      { label: 'Widgets', text: 'iOS and Android home-screen widgets with daily time and 7-day goal rings.' },
+      { label: 'Practice tools', text: 'timers, metronome and waveform recording.' },
+    ],
     stack: ['Flutter', 'GetX', 'WidgetKit', 'Glance', 'ActivityKit'],
     liveUrl: 'https://play.google.com/store/apps/details?id=com.musopen.practice',
     demos: musopenDemos,
+    walkthroughOnRequest: false,
+  },
+  {
+    id: 'ggg-delivery',
+    client: 'GoGetGig',
+    title: 'GGG Delivery',
+    period: 'Jun 2023 — Jun 2024',
+    role: 'Flutter Developer',
+    outcome: 'Proof of delivery that survives a dropped connection.',
+    highlights: [
+      { label: 'Offline', text: 'signatures, photos and failed-delivery reports retry on reconnect.' },
+      { label: 'Redesign', text: 'MVP rebuilt around a 4-tab shell and a design system.' },
+      { label: 'Scanning', text: 'more reliable QR scanning.' },
+    ],
+    stack: ['Flutter', 'Hive', 'Localization'],
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.ggg.offer',
+    demos: gggDelivery.demos,
     walkthroughOnRequest: false,
   },
   {
@@ -388,12 +424,13 @@ export const caseStudies = [
     client: 'S2bc Studios',
     title: 'Cardx collectibles platform',
     period: '2022 — 2024',
-    problem:
-      'Collectors needed a multi-platform product to catalog sports cards, track value over time, and browse marketplace listings.',
-    approach:
-      'Owned Flutter iOS/web clients and Golang REST services — collections, comments, wishlist, search, and eBay Browse — with Redis caching, PostgreSQL, Supabase, and scheduled crawlers for sales history.',
-    result:
-      'Live at appcardx.com: marketplace search, collection CRUD, wishlist, comments, and hourly value tracking.',
+    role: 'Software Developer',
+    outcome: 'Card collecting with market data built in.',
+    highlights: [
+      { label: 'Apps', text: 'Flutter for iOS and web, live at appcardx.com.' },
+      { label: 'Backend', text: 'Go APIs for collections, comments, wishlist and search.' },
+      { label: 'Market data', text: 'eBay listings, sales-history crawlers and hourly value tracking.' },
+    ],
     stack: ['Flutter', 'Golang', 'Supabase', 'Redis', 'PostgreSQL', 'eBay'],
     liveUrl: 'https://appcardx.com',
     demos: cardxScreens,

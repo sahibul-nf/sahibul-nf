@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { SoundToggle } from './SoundToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { productOrder, products, type Product } from '../data/products'
 
@@ -30,6 +31,7 @@ export function ProductPage({ product }: { product: Product }) {
             Sahibul NF
           </a>
           <div className="flex items-center gap-1.5">
+            <SoundToggle />
             <ThemeToggle />
             <a href="/#contact" className="inline-flex h-11 items-center rounded-full bg-surface-inverse px-5 text-[15px] font-semibold text-text-inverse transition-opacity hover:opacity-85">
               Hire me
@@ -146,10 +148,11 @@ export function ProductPage({ product }: { product: Product }) {
 
         <section className="mt-16 rounded-[32px] bg-surface-muted px-6 py-14 text-center md:mt-28 md:rounded-[44px] md:py-20">
           <h2 className="font-display text-[40px] leading-[1.02] font-extrabold tracking-[-0.035em] text-text md:text-[60px]">
-            Need an app like this?
+            {product.cta?.title ?? 'Need an app like this?'}
           </h2>
           <p className="mx-auto mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-text-muted">
-            I build Flutter apps for iOS and Android, written-first and async, with clear updates in writing. Usually reply within 24 hours.
+            {product.cta?.text ??
+              'I build Flutter apps for iOS and Android, written-first and async, with clear updates in writing. Usually reply within 24 hours.'}
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
@@ -171,7 +174,7 @@ export function ProductPage({ product }: { product: Product }) {
 
         <section aria-label="More products" className="mt-14 md:mt-20">
           <h2 className="font-display text-[24px] font-extrabold text-text">More products</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
             {others.map((other) => (
               <a
                 key={other.id}

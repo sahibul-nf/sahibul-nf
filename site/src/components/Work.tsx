@@ -1,3 +1,4 @@
+import { cueDisclosure } from '../lib/sound'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { caseStudies, gggDelivery, projects } from '../data/profile'
@@ -5,6 +6,7 @@ import { demoActionLabel, type DemoClip } from '../lib/demo'
 import { reveal } from '../lib/motion'
 import { container, h2, pillSoft, pillSolid, textLink } from '../lib/ui'
 import { Carousel } from './Carousel'
+import { BeforeAfter } from './BeforeAfter'
 import { Browser, Phone } from './Device'
 import { LoopVideo } from './LoopVideo'
 import type { DemoSession } from './DemoModal'
@@ -55,28 +57,29 @@ function Showcase({
 
         {details ? (
           <details className="group/details border-t border-text/10 bg-surface/60 text-left">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-center gap-2 text-[15px] font-semibold text-text [&::-webkit-details-marker]:hidden">
+            <summary onClick={cueDisclosure} className="flex min-h-14 cursor-pointer list-none items-center justify-center gap-2 text-[15px] font-semibold text-text [&::-webkit-details-marker]:hidden">
               How it was built
               <span aria-hidden className="text-xl transition-transform duration-200 group-open/details:rotate-45">
                 +
               </span>
             </summary>
-            <dl className="mx-auto grid max-w-[960px] gap-6 px-6 pb-8 text-sm leading-relaxed md:grid-cols-3">
-              {[
-                ['Problem', details.problem],
-                ['Approach', details.approach],
-                ['Result', details.result],
-              ].map(([label, body]) => (
-                <div key={label}>
-                  <dt className="font-semibold text-text">{label}</dt>
-                  <dd className="mt-1 text-text-soft">{body}</dd>
-                </div>
-              ))}
-              <div className="md:col-span-3">
-                <dt className="sr-only">Stack</dt>
-                <dd className="font-medium text-text-soft">{details.stack.join(' · ')}</dd>
-              </div>
-            </dl>
+            <div className="mx-auto max-w-[760px] px-5 pt-2 pb-8 text-center text-[15px] leading-relaxed">
+              <p className="text-sm font-semibold text-text-muted">
+                {details.role} · {details.period}
+              </p>
+              <h4 className="font-display mx-auto mt-2 max-w-[24ch] text-balance text-2xl font-extrabold leading-tight text-text md:text-[28px]">
+                {details.outcome}
+              </h4>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+                {details.highlights.map((item) => (
+                  <li key={item.label} className="rounded-2xl bg-surface-muted px-4 py-4">
+                    <strong className="block font-bold text-text">{item.label}</strong>
+                    <p className="mx-auto mt-1 max-w-[32ch] text-balance text-text-soft first-letter:uppercase">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm font-medium text-text-muted">{details.stack.join(' · ')}</p>
+            </div>
           </details>
         ) : null}
       </article>
@@ -122,6 +125,7 @@ const tiles = [
   { id: 'nourdaily', line: 'Articles, video and audio for Muslims.', tint: '#4c7dff' },
   { id: 'pukatflow', line: 'A cash book for fishing boat operators.', tint: '#0f9fb0' },
   { id: 'quot', line: 'Browse, save and share quotes.', tint: '#e8684a' },
+  { id: 'otonom-agents-media', line: 'Turns long videos into short clips, built to replace paid clipping tools with my own pipeline. AI agents plug in over MCP.', tint: '#22b8c4' },
 ] as const
 
 const tileShadow = 'shadow-[0_24px_50px_-20px_rgba(0,0,0,0.4)]'
@@ -139,11 +143,12 @@ function Tile({ id, line, tint, onOpenDemo }: (typeof tiles)[number] & { onOpenD
   const project = projects.find((item) => item.id === id)!
   const href: string = project.href
   const live: string | null = project.live
+  const wide = id === 'otonom-agents-media'
 
   return (
-    <motion.li {...reveal} className="group/tile min-w-0">
+    <motion.li {...reveal} className={`group/tile min-w-0 ${wide ? 'md:col-span-2' : ''}`}>
       <div
-        className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[32px] *:motion-safe:transition-[scale] *:motion-safe:duration-500 motion-safe:group-hover/tile:*:scale-[1.04]"
+        className={`flex aspect-[4/3] ${wide ? 'md:aspect-[2/1]' : ''} items-center justify-center overflow-hidden rounded-[32px] *:motion-safe:transition-[scale] *:motion-safe:duration-500 motion-safe:group-hover/tile:*:scale-[1.04]`}
         style={{ background: `color-mix(in oklab, ${tint} 16%, var(--color-surface-muted))` }}
       >
         {id === 'nourdaily' ? (
@@ -154,6 +159,13 @@ function Tile({ id, line, tint, onOpenDemo }: (typeof tiles)[number] & { onOpenD
           <span className="mt-6 w-[44%] max-w-[205px] self-start">
             <Phone video={id} alt="PukatFlow profit share calculator with example amounts" />
           </span>
+        ) : wide ? (
+          <LoopVideo
+            name={id}
+            label="Otonom Agents Media dashboard running locally with real data"
+            buttonAt="bottom-0"
+            className={`aspect-[16/10] w-[90%] rounded-xl md:h-[88%] md:w-auto ${tileShadow}`}
+          />
         ) : (
           <img
             src={project.image}
@@ -188,6 +200,7 @@ function Tile({ id, line, tint, onOpenDemo }: (typeof tiles)[number] & { onOpenD
             {demoActionLabel(project.demos)}
           </button>
         ) : null}
+        {wide && !live ? <span className="self-center text-text-muted">Live demo coming soon</span> : null}
         {live ? (
           <a href={live} target="_blank" rel="noreferrer" className={textLink}>
             Live
@@ -202,6 +215,7 @@ export function Work({ onOpenDemo }: { onOpenDemo: Open }) {
   const musopen = study('musopen')
   const canvas = study('bonkbytes-canvas')
   const cardx = study('cardx')
+  const ggg = study('ggg-delivery')
   const kit = projects.find((item) => item.id === 'solo-dev-ai-kit')!
   const demo = (item: { id: string; title: string; demos: readonly DemoClip[] }) => () =>
     onOpenDemo({ id: item.id, title: item.title, clips: item.demos })
@@ -250,6 +264,7 @@ export function Work({ onOpenDemo }: { onOpenDemo: Open }) {
             kicker="Client · GoGetGig"
             title="GGG Delivery"
             line="Gigs, stops and proof of delivery for couriers. Redesigned from an MVP, with offline sync."
+            details={ggg}
             actions={
               <>
                 <External href="https://apps.apple.com/us/app/ggg-delivery/id6758558237" solid>
@@ -257,6 +272,7 @@ export function Work({ onOpenDemo }: { onOpenDemo: Open }) {
                 </External>
                 <External href="https://play.google.com/store/apps/details?id=com.ggg.offer">Play Store</External>
                 <DemoButton clips={gggDelivery.demos} onClick={demo(gggDelivery)} />
+                <BeforeAfter />
               </>
             }
             visual={
@@ -317,7 +333,6 @@ export function Work({ onOpenDemo }: { onOpenDemo: Open }) {
         </Carousel>
 
       <div className={container}>
-
         <motion.h2 {...reveal} className={`${h2} mt-20 mb-10 text-center md:mt-24`}>
           Side projects.
         </motion.h2>

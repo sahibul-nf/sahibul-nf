@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
+import { AppStickers } from './AppStickers'
 import { CopyEmail } from './CopyEmail'
+import { Marker } from './Marker'
 import { profile } from '../data/profile'
 import { childFadeUp, spring, staggerChildren } from '../lib/motion'
 import { container, lead, pillSoft, pillSolid } from '../lib/ui'
@@ -18,6 +20,9 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-x-clip pt-24 md:pt-28">
       <motion.div className={`${container} text-center`} variants={staggerChildren} initial="hidden" animate="show">
+        <motion.div variants={childFadeUp} className="mb-4">
+          <AppStickers />
+        </motion.div>
         <motion.p variants={childFadeUp} className="text-balance text-sm font-medium text-text-muted">
           <span aria-hidden className="relative mr-2 inline-flex h-2 w-2">
             <span className="absolute inset-0 rounded-full bg-[#28c840] opacity-60 motion-safe:animate-ping" />
@@ -29,7 +34,7 @@ export function Hero() {
           variants={childFadeUp}
           className="font-display mx-auto mt-4 max-w-[11ch] text-balance text-[clamp(52px,8vw,104px)] leading-[0.96] lg:max-w-none font-black tracking-[-0.045em] text-text"
         >
-          Flutter apps, shipped.
+          Flutter apps, <Marker delay={0.7}>shipped.</Marker>
         </motion.h1>
         <motion.p variants={childFadeUp} className={`${lead} !mt-4`}>
           I build mobile apps for iOS and Android, new or stalled, all the way to the App Store and

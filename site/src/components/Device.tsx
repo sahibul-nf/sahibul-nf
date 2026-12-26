@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { LoopVideo } from './LoopVideo'
 
 /** Device frames for real product screenshots. Inner screen matches each asset's natural aspect ratio so nothing gets letterboxed or clipped. */
@@ -9,9 +10,11 @@ export function Phone({
   width = 560,
   height = 1106,
   video,
+  overlay,
 }: {
   src?: string
   video?: string
+  overlay?: ReactNode
   alt: string
   className?: string
   priority?: boolean
@@ -22,7 +25,7 @@ export function Phone({
     <span
       className={`block shrink-0 rounded-[13.5%/6.4%] bg-[#111] p-[0.4rem] shadow-[0_28px_58px_-18px_rgba(0,0,0,0.38)] ring-1 ring-black/10 dark:ring-white/15 max-sm:p-[0.28rem] ${className}`}
     >
-      <span className="block overflow-hidden rounded-[11%/5.2%] bg-surface ring-1 ring-inset ring-black/5">
+      <span className="relative block overflow-hidden rounded-[11%/5.2%] bg-surface ring-1 ring-inset ring-black/5">
         {video ? (
           <LoopVideo name={video} label={alt} className="aspect-[603/1311]" buttonAt="top-[7%]" />
         ) : (
@@ -36,6 +39,7 @@ export function Phone({
             className="block h-auto w-full"
           />
         )}
+        {overlay}
       </span>
     </span>
   )

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import { education, experience } from '../data/profile'
 import { reveal } from '../lib/motion'
+import { cueDisclosure } from '../lib/sound'
 import { container, h2 } from '../lib/ui'
 
-const row = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-4 md:grid-cols-[1.2fr_1.4fr_auto_1.5rem]'
+const row = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_10.5rem_1.5rem]'
 
 export function Experience() {
   return (
@@ -17,7 +18,7 @@ export function Experience() {
           {experience.map((job) => (
             <li key={`${job.company}-${job.period}`} className="border-t border-border">
               <details className="group">
-                <summary className={`${row} min-h-16 cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                <summary onClick={cueDisclosure} className={`${row} min-h-16 cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                   <span className="font-display text-[20px] font-extrabold text-text">{job.company}</span>
                   <span className="order-3 col-span-2 text-text-muted md:order-none md:col-span-1">{job.role}</span>
                   <span className="text-right text-sm text-text-muted tabular-nums">{job.period}</span>
@@ -36,7 +37,8 @@ export function Experience() {
           <li className={`${row} border-y border-border`}>
             <span className="font-display text-[20px] font-extrabold text-text">{education.school}</span>
             <span className="order-3 col-span-2 text-text-muted md:order-none md:col-span-1">
-              {education.degree} · {education.grade}
+              <span className="block text-balance">{education.degree.replace(' — ', '\u00a0— ')}</span>
+              <span className="block">{education.grade}</span>
             </span>
             <span className="text-right text-sm text-text-muted tabular-nums">{education.period}</span>
           </li>

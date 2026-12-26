@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { spring } from '../lib/motion'
+import { cue } from '../lib/sound'
 
 const arrow =
   'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-text/8 text-text transition-[background-color,opacity,scale] duration-200 hover:bg-text/14 active:scale-90 disabled:opacity-30 disabled:active:scale-100'
@@ -49,6 +50,7 @@ export function Carousel({ id, label, tabs, children }: { id: string; label: str
     const el = track.current
     const card = el?.children[index] as HTMLElement | undefined
     if (!el || !card) return
+    cue('select')
     el.scrollTo({
       left: card.offsetLeft + card.offsetWidth / 2 - el.clientWidth / 2,
       behavior: reduce ? 'instant' : 'smooth',

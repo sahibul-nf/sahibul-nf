@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { spring } from '../lib/motion'
+import { SoundToggle } from './SoundToggle'
 import { ThemeToggle } from './ThemeToggle'
 
 const links = [
@@ -54,6 +55,7 @@ export function Nav({ onOpenResume }: { onOpenResume: () => void }) {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          <SoundToggle />
           <ThemeToggle />
           <a
             href="#contact"

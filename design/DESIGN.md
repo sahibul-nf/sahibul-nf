@@ -414,6 +414,17 @@ Product screenshots keep their own aspect ratio, use `object-contain` on a neutr
 
 The website overrides the shared brand through `web` in `tokens.json`. Flutter output is not affected.
 
-- Neutral canvas (white / near black), black pill buttons. Color comes from the products, not the chrome.
+- Warm paper canvas (`#FBFAF7` light, `#100F0C` dark) with a warm ink ladder, ink pill buttons. Color comes from the products; the chrome adds only one marker accent.
 - Display type: system rounded (SF Pro Rounded), self-hosted Nunito elsewhere. Body: system font.
 - One product per block, shown large in device frames. Few words; details stay collapsed.
+
+### Taste rules
+
+Reference for feel only: https://theweekendproject.club (noted 2026-12-25). Never copy its fonts, artwork, copy, or code.
+
+- **Marker:** one hand-drawn amber stroke on one key phrase per screen. It is emphasis, not decoration.
+- **Stickers:** real app icons of our own products with a white rim, slight tilt, soft warm shadow. Each one links to its product.
+- **Links:** dashed underline that turns amber on hover.
+- **Buttons:** pill, amber ring on hover, small shrink on press.
+- **Motion:** short (0.16 to 0.5s), ease-out, small travel. Hover effects only on pointer devices. Respect reduced motion.
+- **Sound:** subtle, only after a deliberate action (switch, pick, copy, open or close a row). Never on load, hover, or scroll. Always with a visible, remembered mute button. Library: `cuelume` (MIT).

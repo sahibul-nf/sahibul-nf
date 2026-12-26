@@ -12,6 +12,7 @@ export default defineConfig({
         nourdaily: resolve(import.meta.dirname, 'nourdaily/index.html'),
         pukatflow: resolve(import.meta.dirname, 'pukatflow/index.html'),
         hiquran: resolve(import.meta.dirname, 'hiquran/index.html'),
+        otonom: resolve(import.meta.dirname, 'otonom-agents-media/index.html'),
       },
     },
   },

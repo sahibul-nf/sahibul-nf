@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { cue } from '../lib/sound'
 
 type Theme = 'auto' | 'light' | 'dark'
 
 const order: Theme[] = ['auto', 'light', 'dark']
 const labels: Record<Theme, string> = { auto: 'System', light: 'Light', dark: 'Dark' }
-const canvas = { light: '#f5fafb', dark: '#071319' }
+const canvas = { light: '#fbfaf7', dark: '#100f0c' }
 
 function readTheme(): Theme {
   const value = document.documentElement.dataset.theme
@@ -29,6 +30,7 @@ export function ThemeToggle() {
   const next = order[(order.indexOf(theme) + 1) % order.length]
 
   const cycle = () => {
+    cue('toggle')
     setTheme(next)
     try {
       if (next === 'auto') localStorage.removeItem('theme')

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
+import { cue } from '../lib/sound'
 import { pillSoft } from '../lib/ui'
 
 const address = profile.links.email.replace('mailto:', '').split('?')[0]
@@ -16,7 +17,10 @@ export function CopyEmail() {
   return (
     <button
       type="button"
-      onClick={() => navigator.clipboard?.writeText(address).then(() => setCopied(true), () => {})}
+      onClick={() => navigator.clipboard?.writeText(address).then(() => {
+        setCopied(true)
+        cue('success')
+      }, () => {})}
       aria-label="Copy email address"
       className={`${pillSoft} relative w-12 !px-0`}
     >

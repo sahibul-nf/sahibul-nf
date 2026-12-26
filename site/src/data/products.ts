@@ -21,6 +21,8 @@ export type Product = {
   surface: string
   links: Array<{ label: string; href: string; primary?: boolean }>
   proofs: string[]
+  /** Replaces the default "Need an app like this?" closing block. */
+  cta?: { title: string; text: string }
 }
 
 export const products: Record<string, Product> = {
@@ -134,6 +136,43 @@ export const products: Record<string, Product> = {
     ],
     proofs: ['65+ GitHub stars', 'Flutter · iOS and Android', 'Open source'],
   },
+
+  'otonom-agents-media': {
+    id: 'otonom-agents-media',
+    name: 'Otonom Agents Media',
+    kind: 'Personal project · Python · Next.js · AI agents',
+    eyebrow: 'Personal project · AI agents',
+    promise: 'A content studio I built to turn long videos into short clips, with AI agents that can help run it.',
+    intro:
+      'I run my own content channels and was using Opus Clip and NotebookLM to produce for them. I wanted less manual work and no clipping subscription, so I built my own pipeline. A Python engine does the production work, a Next.js dashboard is where clips get reviewed, and it later grew into the agent-run content studio I use today.',
+    features: [
+      {
+        title: 'Long video to short clips',
+        text: 'Paste a YouTube link, pick from the suggested clip candidates, then fix captions and re-render in the editor.',
+      },
+      {
+        title: 'AI agents as operators',
+        text: 'An MCP server lets agents create content packages, propose topics, ingest long videos and read the review queue.',
+      },
+      {
+        title: 'You set the autonomy',
+        text: 'Off waits for approval. Assisted (the default) schedules clips that pass quality checks after 12 hours. Full schedules them right away.',
+      },
+    ],
+    stack: ['Python', 'Next.js', 'React', 'MCP', 'ffmpeg'],
+    image: '/images/otonom/editor.jpg',
+    imageAlt: 'Clip editor with the transcript, a vertical video preview with captions and a timeline',
+    imageBg: '#161618',
+    accent: '#22b8c4',
+    accentStrong: '#0b737c',
+    surface: '#e6f7f9',
+    links: [{ label: 'View source on GitHub', href: 'https://github.com/sahibul-nf/otonom-agents-media', primary: true }],
+    proofs: ['Open source (MIT)', 'Runs on your own machine', 'Not a hosted product'],
+    cta: {
+      title: 'Want agents in your workflow?',
+      text: 'I build apps and the tooling around them, written-first and async, with clear updates in writing. Usually reply within 24 hours.',
+    },
+  },
 }
 
-export const productOrder = ['nourdaily', 'pukatflow', 'hiquran'] as const
+export const productOrder = ['nourdaily', 'pukatflow', 'hiquran', 'otonom-agents-media'] as const
