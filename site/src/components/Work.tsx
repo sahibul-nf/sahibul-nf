@@ -200,7 +200,6 @@ function Tile({ id, line, tint, onOpenDemo }: (typeof tiles)[number] & { onOpenD
             {demoActionLabel(project.demos)}
           </button>
         ) : null}
-        {wide && !live ? <span className="self-center text-text-muted">Live demo coming soon</span> : null}
         {live ? (
           <a href={live} target="_blank" rel="noreferrer" className={textLink}>
             Live
